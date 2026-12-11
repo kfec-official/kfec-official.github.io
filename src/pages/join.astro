@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import site from '../data/site.json';
+import { url } from '../lib/utils';
 import curriculum from '../data/curriculum.json';
 
 const requirements = ['신문 스크랩 10회', '기업 분석 보고서 1회', '교외 대회 1회', '강연 참여 1회'];
@@ -124,6 +125,10 @@ const info = [
           인스타그램 {site.instagram}<span class="sr-only"> (새 창)</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
         </a>
+        <button type="button" data-share={url('/join/')} data-share-title="경성대학교 금융투자학회 KFEC 모집 안내" class="btn-outline-light justify-between sm:justify-center">
+          모집 안내 링크 공유
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L11.6 6" /><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6" /></svg>
+        </button>
       </div>
     </div>
   </section>

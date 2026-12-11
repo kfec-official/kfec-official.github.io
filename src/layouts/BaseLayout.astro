@@ -104,6 +104,43 @@ const orgJsonLd = {
     </main>
     <Footer />
     <DownloadGuard />
+    <!-- 링크 공유: 휴대폰은 공유 창(카카오톡 등), 컴퓨터는 링크 복사 -->
+    <p id="share-toast" role="status" aria-live="polite" class="share-toast pointer-events-none fixed bottom-16 left-1/2 z-50 -translate-x-1/2 bg-ink px-4 py-2.5 text-sm font-bold whitespace-nowrap text-white sm:bottom-8"></p>
+    <script is:inline>
+      (function () {
+        var toast = document.getElementById('share-toast');
+        var timer;
+        var say = function (msg) {
+          if (!toast) return;
+          toast.textContent = msg;
+          toast.classList.add('is-shown');
+          clearTimeout(timer);
+          timer = setTimeout(function () { toast.classList.remove('is-shown'); }, 2200);
+        };
+        var copy = function (text) {
+          if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+          return new Promise(function (ok, fail) {
+            var t = document.createElement('textarea');
+            t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+            document.body.appendChild(t); t.select();
+            try { document.execCommand('copy') ? ok() : fail(); } catch (e) { fail(e); }
+            document.body.removeChild(t);
+          });
+        };
+        document.addEventListener('click', function (e) {
+          var b = e.target.closest && e.target.closest('[data-share]');
+          if (!b) return;
+          var link = new URL(b.getAttribute('data-share'), location.href).href;
+          var title = b.getAttribute('data-share-title') || document.title;
+          var touch = window.matchMedia('(pointer: coarse)').matches;
+          if (touch && navigator.share) {
+            navigator.share({ title: title, url: link }).catch(function () {});
+            return;
+          }
+          copy(link).then(function () { say('링크를 복사했습니다'); }, function () { window.prompt('아래 링크를 복사하세요', link); });
+        });
+      })();
+    </script>
     <!-- 맨 위로 버튼: 아래로 어느 정도 내려가면 오른쪽 아래에 나타남 -->
     <button
       type="button"

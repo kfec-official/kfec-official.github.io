@@ -18,7 +18,7 @@ const style = {
 }[category];
 ---
 
-<article class="group flex h-full flex-col border border-line bg-white transition-[border-color,translate,box-shadow] duration-300 hover:border-navy motion-safe:hover:-translate-y-1 hover:shadow-[0_14px_28px_-18px_rgba(15,27,45,0.45)]">
+<article id={`report-${report.id}`} class="report-card group flex scroll-mt-28 h-full flex-col border border-line bg-white transition-[border-color,translate,box-shadow] duration-300 hover:border-navy motion-safe:hover:-translate-y-1 hover:shadow-[0_14px_28px_-18px_rgba(15,27,45,0.45)]">
   <!-- 표지 상단 띠 -->
   <div class:list={['flex items-center justify-between px-6 py-4 text-white on-dark', style.band]}>
     <img src={url('/images/kfec-mark-white.png')} alt="" width="69" height="20" class="h-5 w-auto" loading="lazy" />
@@ -56,18 +56,29 @@ const style = {
   </div>
 
   <!-- 하단 -->
-  <div class="flex items-center justify-between gap-4 border-t border-line px-6 py-4">
+  <div class="flex items-center justify-between gap-3 border-t border-line px-5 py-4 sm:px-6">
     {pdf ? (
       <>
-        <span class="num flex items-center gap-2 text-xs text-muted">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></svg>
+        <span class="num flex items-center gap-1.5 text-xs whitespace-nowrap text-muted">
+          <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></svg>
           PDF · {pdf.size}
         </span>
-        <a href={pdf.href} data-report-download download={`KFEC_${category}_${title}.pdf`} class="btn-primary px-4 py-2.5 aria-disabled:cursor-not-allowed aria-disabled:opacity-50">
+        <span class="flex items-center gap-2">
+        <button
+          type="button"
+          data-share={url(`/research/#report-${report.id}`)}
+          data-share-title={`KFEC ${category} · ${title}`}
+          class="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-line text-navy transition-colors hover:border-navy"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L11.6 6" /><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6" /></svg>
+          <span class="sr-only">{title} 보고서 링크 공유</span>
+        </button>
+        <a href={pdf.href} data-report-download download={`KFEC_${category}_${title}.pdf`} class="btn-primary shrink-0 px-3.5 py-2.5 whitespace-nowrap sm:px-4 aria-disabled:cursor-not-allowed aria-disabled:opacity-50">
           다운로드
           <svg class="dl-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
           <span class="sr-only"> — {title} {category} PDF</span>
         </a>
+        </span>
       </>
     ) : (
       <span class="text-sm text-muted">PDF 준비 중</span>

@@ -135,6 +135,13 @@
   a:hover > .dl-arrow, a:focus-visible > .dl-arrow { animation: kfec-dl 0.6s ease-in-out; }
 }
 
+/* 링크 복사 알림 */
+.share-toast { opacity: 0; transition: opacity 0.25s ease; }
+.share-toast.is-shown { opacity: 1; }
+/* 공유 링크로 들어온 리서치 카드 강조 */
+@keyframes kfec-target { 0%, 60% { box-shadow: 0 0 0 3px var(--color-navy); } 100% { box-shadow: 0 0 0 3px transparent; } }
+.report-card:target { border-color: var(--color-navy); animation: kfec-target 2.6s ease-out 0.4s both; }
+
 /* 맨 위로 버튼 */
 .to-top { opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s, background-color 0.2s, color 0.2s; }
 .to-top.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s, background-color 0.2s, color 0.2s; }
