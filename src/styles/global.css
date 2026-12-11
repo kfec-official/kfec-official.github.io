@@ -135,6 +135,13 @@
   a:hover > .dl-arrow, a:focus-visible > .dl-arrow { animation: kfec-dl 0.6s ease-in-out; }
 }
 
+/* 맨 위로 버튼 */
+.to-top { opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s, background-color 0.2s, color 0.2s; }
+.to-top.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s, background-color 0.2s, color 0.2s; }
+@media (prefers-reduced-motion: reduce) { .to-top, .to-top.is-shown { transform: none; } }
+
 @media print {
+  .to-top { display: none !important; }
+
   .reveal-on [data-reveal], .reveal-on [data-reveal-children] > * { opacity: 1 !important; transform: none !important; }
 }
