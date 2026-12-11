@@ -39,6 +39,8 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: PDF 숨은 정보 지우기 · 전화번호 점검 (실패해도 배포는 계속)
+        run: pip install -q pymupdf && python3 scripts/clean-pdfs.py dist/reports || true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist

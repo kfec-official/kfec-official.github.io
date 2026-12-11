@@ -161,6 +161,8 @@ draft: true
 4. 같은 이름의 PDF도 **[PDF 폴더](https://github.com/kfec-official/kfec-official.github.io/tree/main/public/reports)** 에서 같은 방법으로 지워 주세요.
 
 > **PDF에 개인정보가 없는지 꼭 확인하세요.** 표지의 휴대폰 번호·이메일 등은 지우고 올려 주세요. 홈페이지에 올린 PDF는 누구나 내려받을 수 있습니다.
+>
+> 배포할 때 PDF 속 숨은 정보(작성자 이름 등)는 자동으로 지워지고, 전화번호로 보이는 글자가 있으면 **[반영 상태 보기 (Actions)](https://github.com/kfec-official/kfec-official.github.io/actions)** 기록에 노란색 **경고**가 뜹니다. 경고가 보이면 그 PDF에서 번호를 지운 뒤 다시 올려 주세요. (그림으로만 된 PDF는 자동 확인이 안 되니 눈으로 확인해 주세요.)
 
 ---
 
