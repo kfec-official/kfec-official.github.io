@@ -83,7 +83,7 @@ export function getAchievementsByYear(): { year: string; items: Achievement[] }[
  * ① pdf: 항목에 적은 파일 → ② .md 파일과 같은 이름의 PDF
  * public/reports/ 에 실제로 파일이 있을 때만 주소와 용량을 돌려줍니다.
  */
-export function getReportPdf(report: CollectionEntry<'reports'>): { href: string; size: string; cover?: string } | undefined {
+export function getReportPdf(report: CollectionEntry<'reports'>): { href: string; size: string } | undefined {
   const dir = path.join(process.cwd(), 'public', 'reports');
   const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
   const find = (name: string) => files.find((f) => f.toLowerCase() === name.toLowerCase());
@@ -97,10 +97,5 @@ export function getReportPdf(report: CollectionEntry<'reports'>): { href: string
   if (!file) return undefined;
   const bytes = fs.statSync(path.join(dir, file)).size;
   const size = bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)}MB` : `${Math.max(1, Math.round(bytes / 1024))}KB`;
-  // 표지 미리보기 (배포 때 scripts/make-covers.py 가 PDF 첫 페이지로 자동 생성)
-  const coverName = `${file.replace(/\.pdf$/i, '')}.jpg`;
-  const cover = fs.existsSync(path.join(dir, 'covers', coverName))
-    ? url(`/reports/covers/${encodeURIComponent(coverName)}`)
-    : undefined;
-  return { href: url(`/reports/${encodeURIComponent(file)}`), size, cover };
+  return { href: url(`/reports/${encodeURIComponent(file)}`), size };
 }

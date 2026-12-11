@@ -35,11 +35,6 @@ jobs:
         run: node scripts/fetch-prices.mjs public/prices.json || true
         env:
           PRICE_SYMBOLS: ${{ vars.PRICE_SYMBOLS }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: 리서치 표지 미리보기 만들기 (실패해도 배포는 계속, 기본 표지로 표시)
-        run: pip install pymupdf && python scripts/make-covers.py || true
       - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
