@@ -19,7 +19,7 @@ const foundedYear = site.founded?.slice(0, 4);
 {groups.length === 0 ? (
   <p class="border border-line bg-white px-6 py-10 text-center text-muted">등록된 내용이 없습니다.</p>
 ) : (
-  <div class="space-y-12">
+  <div class="space-y-8">
     {groups.map((g) => (
       <section class="grid gap-4 md:grid-cols-[9rem_1fr] md:gap-8">
         <Heading class="num font-display text-4xl font-black text-navy md:pt-3">
@@ -27,7 +27,7 @@ const foundedYear = site.founded?.slice(0, 4);
         </Heading>
         <ul class="divide-y divide-line border-t-2 border-navy border-b border-b-line bg-white">
           {g.items.map((a) => (
-            <li class="grid grid-cols-1 gap-y-1.5 sm:items-center sm:gap-y-2 px-5 py-5 sm:grid-cols-[5.5rem_1fr_auto] sm:gap-x-6">
+            <li class="grid grid-cols-1 gap-y-1.5 sm:items-center sm:gap-y-2 px-5 py-4 sm:grid-cols-[5.5rem_1fr_auto] sm:gap-x-6">
               <p class="text-xs font-bold text-navy"><span class="sr-only">분류: </span>{a.category}</p>
               <div>
                 <p class="font-bold text-ink">{keep(a.title)}</p>
@@ -43,7 +43,7 @@ const foundedYear = site.founded?.slice(0, 4);
             </li>
           ))}
           {g.year === foundedYear && (
-            <li class="grid grid-cols-1 gap-y-1.5 sm:items-center sm:gap-y-2 bg-navy px-5 py-5 text-white sm:grid-cols-[5.5rem_1fr_auto] sm:gap-x-6">
+            <li class="grid grid-cols-1 gap-y-1.5 sm:items-center sm:gap-y-2 bg-navy px-5 py-4 text-white sm:grid-cols-[5.5rem_1fr_auto] sm:gap-x-6">
               <p class="font-display text-xs font-bold tracking-[0.15em]" lang="en">FOUNDED</p>
               <p class="font-bold">경성대학교 금융투자학회 KFEC 창립</p>
               <p class="mt-1 sm:mt-0">

@@ -65,9 +65,9 @@ const latestAchievements = getAchievementsByYear().slice(0, 1);
 
   <!-- 소개 -->
   <section class="bg-white" aria-labelledby="about-title">
-    <div class="container-page py-16 md:py-20">
+    <div class="container-page py-12 md:py-16">
       <SectionHeading title="About KFEC" desc="학문적 탐구와 실무 역량, 네트워크로 차세대 금융 인재를 양성합니다." id="about-title" moreHref="/about" moreLabel="학회 소개" />
-      <div class="mt-10">
+      <div class="mt-2">
         <ActivityList />
       </div>
     </div>
@@ -75,9 +75,9 @@ const latestAchievements = getAchievementsByYear().slice(0, 1);
 
   <!-- 최신 리서치 -->
   <section aria-labelledby="research-title">
-    <div class="container-page py-16 md:py-20">
+    <div class="container-page py-12 md:py-16">
       <SectionHeading title="Latest Research" desc="학회원이 직접 작성한 기업분석 · 산업분석 · 경제분석 보고서" id="research-title" moreHref="/research" />
-      <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {reports.map((r) => <li><ReportCard report={r} /></li>)}
       </ul>
     </div>
@@ -85,9 +85,9 @@ const latestAchievements = getAchievementsByYear().slice(0, 1);
 
   <!-- 최근 수상 -->
   <section class="bg-white" aria-labelledby="awards-title">
-    <div class="container-page py-16 md:py-20">
+    <div class="container-page py-12 md:py-16">
       <SectionHeading title="Achievements" desc="공모전, 대외활동, 학회원의 진출 현황입니다." id="awards-title" moreHref="/awards" />
-      <div class="mt-8">
+      <div class="mt-6">
         <AchievementsByYear groups={latestAchievements} />
       </div>
     </div>
