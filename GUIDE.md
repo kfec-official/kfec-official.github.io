@@ -24,8 +24,8 @@
 **홈페이지 파일을 보관하는 인터넷 창고**입니다.
 이 창고에 있는 파일을 고치고 저장하면, **약 2분 뒤 홈페이지가 저절로 바뀝니다.**
 
-- 창고 주소: https://github.com/kfec-official/kfec-website
-- 홈페이지 주소: https://kfec-official.github.io/kfec-website/
+- 창고 주소: https://github.com/kfec-official/kfec-official.github.io
+- 홈페이지 주소: https://kfec-official.github.io/
 
 ### 로그인
 학회 계정 **kfec-official**로 로그인하세요. (비밀번호는 회장단에게 물어보세요)
@@ -72,10 +72,10 @@
 **① 내 컴퓨터에서 PDF 파일 이름 바꾸기**
 - PDF 파일을 마우스 오른쪽 클릭 → **이름 바꾸기**
 - 리포트 파일 이름과 똑같이 바꿉니다. (끝의 `.md` 대신 `.pdf`)
-- 리포트 파일 이름은 여기서 볼 수 있어요 → [리포트 폴더 보기](https://github.com/kfec-official/kfec-website/tree/main/src/content/reports)
+- 리포트 파일 이름은 여기서 볼 수 있어요 → [리포트 폴더 보기](https://github.com/kfec-official/kfec-official.github.io/tree/main/src/content/reports)
 
 **② PDF 올리는 화면 열기**
-- 이 링크를 누르세요 → **[PDF 올리기 화면 열기](https://github.com/kfec-official/kfec-website/upload/main/public/reports)**
+- 이 링크를 누르세요 → **[PDF 올리기 화면 열기](https://github.com/kfec-official/kfec-official.github.io/upload/main/public/reports)**
 - (직접 찾아가려면: 창고 → `public` 폴더 → `reports` 폴더 → 오른쪽 위 **Add file** → **Upload files**)
 
 **③ 파일 넣기**
@@ -100,11 +100,11 @@
 리포트 1개 = 파일 1개입니다. **이미 만들어 둔 틀(템플릿)을 복사해서** 내용만 바꾸면 됩니다.
 
 ### ① 틀 복사하기
-1. 이 링크를 누르세요 → **[리포트 틀(템플릿) 열기](https://github.com/kfec-official/kfec-website/blob/main/src/content/reports/_template.md)**
+1. 이 링크를 누르세요 → **[리포트 틀(템플릿) 열기](https://github.com/kfec-official/kfec-official.github.io/blob/main/src/content/reports/_template.md)**
 2. 글 상자 오른쪽 위에 있는 **네모 두 개 겹친 아이콘**(Copy raw file)을 누릅니다. → 내용 전체가 복사됩니다.
 
 ### ② 새 파일 만들기
-1. 이 링크를 누르세요 → **[새 리포트 파일 만들기](https://github.com/kfec-official/kfec-website/new/main/src/content/reports)**
+1. 이 링크를 누르세요 → **[새 리포트 파일 만들기](https://github.com/kfec-official/kfec-official.github.io/new/main/src/content/reports)**
 2. 맨 위 **Name your file...** 칸에 파일 이름을 씁니다.
    - 예) `2026-12-01-samsung.md` ← 끝에 **`.md`** 꼭 붙이기!
 3. 아래 큰 글쓰기 칸을 클릭하고 **붙여넣기** (Ctrl+V, 맥은 Command+V)
@@ -142,7 +142,7 @@ date: 2026-12-01
 ## 3. 리포트 고치기 · 지우기
 
 ### 고치기
-1. **[리포트 폴더](https://github.com/kfec-official/kfec-website/tree/main/src/content/reports)** 에서 고칠 파일을 누릅니다.
+1. **[리포트 폴더](https://github.com/kfec-official/kfec-official.github.io/tree/main/src/content/reports)** 에서 고칠 파일을 누릅니다.
 2. 글 상자 오른쪽 위 **연필 아이콘**(Edit this file)을 누릅니다.
 3. 내용을 고칩니다.
 4. 초록색 **Commit changes...** → 다시 **Commit changes**
@@ -158,7 +158,7 @@ draft: true
 1. 지울 파일을 엽니다.
 2. 오른쪽 위 **점 세 개(…)** → **Delete file**
 3. 초록색 **Commit changes...** → **Commit changes**
-4. 같은 이름의 PDF도 **[PDF 폴더](https://github.com/kfec-official/kfec-website/tree/main/public/reports)** 에서 같은 방법으로 지워 주세요.
+4. 같은 이름의 PDF도 **[PDF 폴더](https://github.com/kfec-official/kfec-official.github.io/tree/main/public/reports)** 에서 같은 방법으로 지워 주세요.
 
 > **PDF에 개인정보가 없는지 꼭 확인하세요.** 표지의 휴대폰 번호·이메일 등은 지우고 올려 주세요. 홈페이지에 올린 PDF는 누구나 내려받을 수 있습니다.
 
@@ -169,7 +169,7 @@ draft: true
 홈페이지 **ACHIEVEMENTS** 메뉴에 나오는 내용입니다. 공모전 수상, 대외활동, 학회원의 진출(재직·인턴·현장실습)을 **한 파일에 함께** 적고, 홈페이지에서는 **2026, 2025처럼 연도별로** 묶여 나옵니다.
 
 ### 열기
-**[Achievements 고치기 화면 열기](https://github.com/kfec-official/kfec-website/edit/main/src/data/achievements.json)**
+**[Achievements 고치기 화면 열기](https://github.com/kfec-official/kfec-official.github.io/edit/main/src/data/achievements.json)**
 
 ### 생김새
 1건이 **중괄호 `{ }` 한 묶음**입니다. 묶음들이 대괄호 `[ ]` 안에 기차처럼 줄지어 있습니다.
@@ -247,7 +247,7 @@ draft: true
 
 ## 5. 활동 시간 · 학회비 · 연락처 고치기
 
-**[기본 정보 고치기 화면 열기](https://github.com/kfec-official/kfec-website/edit/main/src/data/site.json)**
+**[기본 정보 고치기 화면 열기](https://github.com/kfec-official/kfec-official.github.io/edit/main/src/data/site.json)**
 
 | 항목 | 뜻 |
 | --- | --- |
@@ -265,7 +265,7 @@ draft: true
 큰따옴표 안의 글자만 바꾸고 → **Commit changes...** → **Commit changes**
 
 ### 멤버 명단 (MEMBERS 메뉴)
-**[멤버 명단 고치기 화면 열기](https://github.com/kfec-official/kfec-website/edit/main/src/data/members.json)**
+**[멤버 명단 고치기 화면 열기](https://github.com/kfec-official/kfec-official.github.io/edit/main/src/data/members.json)**
 
 수료 기준을 충족한 학회원만 적습니다. 기수 1개가 `{ }` 한 묶음입니다.
 
@@ -286,7 +286,7 @@ draft: true
 - 새 기수는 마지막 묶음 `}` 뒤에 쉼표를 찍고 붙여 넣으세요.
 
 ### 회장단 (MEMBERS 메뉴 · Leadership)
-**[회장단 고치기 화면 열기](https://github.com/kfec-official/kfec-website/edit/main/src/data/leadership.json)**
+**[회장단 고치기 화면 열기](https://github.com/kfec-official/kfec-official.github.io/edit/main/src/data/leadership.json)**
 
 임기 1개가 `{ }` 한 묶음입니다. 최근 임기가 자동으로 위에 나오고(맨 위 임기만 펼쳐진 채로 표시), 이름 옆 기수(1기·2기)는 멤버 명단에서 자동으로 찾아 붙습니다.
 
@@ -305,13 +305,13 @@ draft: true
 - 직책은 `roles`에 줄을 추가하면 됩니다. (예: `{ "title": "감사", "names": ["○○○"] }`)
 
 ### 커리큘럼 (RECRUITMENT · Curriculum)
-**[커리큘럼 고치기 화면 열기](https://github.com/kfec-official/kfec-website/edit/main/src/data/curriculum.json)**
+**[커리큘럼 고치기 화면 열기](https://github.com/kfec-official/kfec-official.github.io/edit/main/src/data/curriculum.json)**
 
 단계 1개가 `{ }` 한 묶음이고, 적힌 순서대로 01, 02, 03 번호가 붙습니다.
 `items`(세부 활동 목록)와 `when`(일정)은 없으면 `[]`, `""` 로 비워 두세요.
 
 ### 주요 활동 목록 (About KFEC · What We Do)
-**[주요 활동 고치기 화면 열기](https://github.com/kfec-official/kfec-website/edit/main/src/data/activities.json)**
+**[주요 활동 고치기 화면 열기](https://github.com/kfec-official/kfec-official.github.io/edit/main/src/data/activities.json)**
 
 `"title"`은 활동 이름, `"desc"`는 한 줄짜리 설명입니다. 묶음 순서대로 01, 02, 03… 번호가 자동으로 붙습니다.
 
@@ -323,7 +323,7 @@ draft: true
 
 ## 6. 홈페이지에 잘 반영됐는지 확인하기
 
-1. **[반영 상태 보기 (Actions)](https://github.com/kfec-official/kfec-website/actions)** 를 엽니다.
+1. **[반영 상태 보기 (Actions)](https://github.com/kfec-official/kfec-official.github.io/actions)** 를 엽니다.
 2. 맨 위 줄 왼쪽의 동그라미를 봅니다.
 
 | 표시 | 뜻 | 할 일 |

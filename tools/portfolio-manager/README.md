@@ -77,7 +77,7 @@
 ## 시세 자동 갱신
 
 홈페이지 배포 작업(GitHub Actions)이 **평일 16:20(국내 장 마감 후), 06:40(미국 장 마감 후)** 에
-시세 파일 `https://kfec-official.github.io/kfec-website/prices.json` 을 새로 만듭니다.
+시세 파일 `https://kfec-official.github.io/prices.json` 을 새로 만듭니다.
 프로그램의 **시세 자동 갱신** 버튼(또는 "열 때 자동 갱신")이 이 파일을 읽어 현재가·환율을 반영합니다.
 
 | 자산 | 출처 | 종목 코드 적는 법 |
