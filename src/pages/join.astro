@@ -28,7 +28,7 @@ const info = [
 
   <section class="container-page py-12 sm:py-16" aria-labelledby="info-title">
     <SectionHeading title="Information" id="info-title" />
-    <dl class="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+    <dl data-reveal-children class="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
       {info.map((i) => (
         <div class="bg-white p-6 sm:p-7">
           <dt class="text-sm font-bold text-navy">{i.label}</dt>
@@ -44,7 +44,7 @@ const info = [
   <section class="bg-white" aria-labelledby="process-title">
     <div class="container-page py-12 sm:py-16">
       <SectionHeading title="Process" desc="지원서 접수부터 합격자 발표까지 3단계로 진행됩니다." id="process-title" />
-      <ol class="mt-6 grid gap-px border border-line bg-line md:grid-cols-3">
+      <ol data-reveal-children class="mt-6 grid gap-px border border-line bg-line md:grid-cols-3">
         {process.map((p, i) => (
           <li class="relative bg-white p-6 sm:p-7">
             <p class="font-display text-xs font-bold tracking-[0.15em] text-navy" lang="en">STEP</p>
@@ -72,7 +72,7 @@ const info = [
   <section aria-labelledby="curriculum-title">
     <div class="container-page py-12 sm:py-16">
       <SectionHeading title="Curriculum" desc="합격 후 수료까지, 3단계로 성장합니다." id="curriculum-title" />
-      <ol class="relative mt-8 grid gap-8 md:grid-cols-3 md:gap-8">
+      <ol data-reveal-children class="relative mt-8 grid gap-8 md:grid-cols-3 md:gap-8">
         <span aria-hidden="true" class="absolute top-5 right-0 left-0 hidden h-px bg-navy md:block"></span>
         {curriculum.map((c, i) => (
           <li class="relative pl-14 md:pl-0">
@@ -99,7 +99,7 @@ const info = [
   <section class="bg-white" aria-labelledby="completion-title">
     <div class="container-page py-12 sm:py-16">
       <SectionHeading title="Completion" desc="1년 이상 활동하고, 아래 4가지 중 2가지 이상을 충족하면 수료합니다." id="completion-title" />
-      <ol class="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <ol data-reveal-children class="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {requirements.map((r, i) => (
           <li class="bg-white p-6">
             <span class="num block font-display text-3xl font-black text-navy" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>

@@ -84,8 +84,8 @@ const isActive = (href: string) =>
 
   <nav id="mobile-menu" aria-label="모바일 메뉴" class="hidden border-t border-line bg-white lg:hidden">
     <ul class="container-page py-2">
-      {nav.map((item) => (
-        <li class="border-b border-line last:border-b-0">
+      {nav.map((item, i) => (
+        <li class="border-b border-line last:border-b-0" style={`--i:${i}`}>
           <a
             href={url(item.href)}
             aria-current={isActive(item.href) ? 'page' : undefined}

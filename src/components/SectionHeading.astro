@@ -12,7 +12,7 @@ interface Props {
 const { title, desc, id, moreHref, moreLabel = '전체 보기' } = Astro.props;
 ---
 
-<div class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-navy pb-4">
+<div data-reveal class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-navy pb-4">
   <div>
     <h2 id={id} lang="en" class="font-display text-[1.75rem] font-bold leading-tight text-ink sm:text-[2.125rem]">{title}</h2>
     {desc && <p class="mt-2 text-sm text-muted">{desc}</p>}

@@ -18,7 +18,7 @@ const num = (t: string) => parseInt(t.replace(/[^0-9]/g, ''), 10) || 0;
 const terms = [...(leadership as Term[])].sort((a, b) => num(b.term) - num(a.term));
 ---
 
-<div>
+<div data-reveal-children>
   {terms.map((t, i) => (
     // 현재 회장단(맨 위)만 펼친 상태로 시작
     <details class="group border-b border-line" open={i === 0}>
