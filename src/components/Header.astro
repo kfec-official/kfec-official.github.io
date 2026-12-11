@@ -46,7 +46,7 @@ const isActive = (href: string) =>
     </a>
 
     <nav aria-label="주 메뉴" class="hidden lg:block">
-      <ul class="flex items-center gap-2">
+      <ul id="main-nav" class="relative flex items-center gap-2">
         {nav.map((item) => (
           <li>
             <a
@@ -55,13 +55,15 @@ const isActive = (href: string) =>
               class:list={[
                 'block px-3 py-2 font-display text-[0.8125rem] font-bold tracking-[0.12em] transition-colors hover:text-navy',
                 isActive(item.href)
-                  ? 'text-navy underline decoration-2 underline-offset-[12px]'
+                  ? 'nav-active text-navy underline decoration-2 underline-offset-[12px]'
                   : 'text-ink',
               ]}
               lang="en"
             >{item.label}</a>
           </li>
         ))}
+        <!-- 마우스를 따라 미끄러지는 밑줄 (스크립트가 켜진 경우에만 보임) -->
+        <li aria-hidden="true" id="nav-bar" class="pointer-events-none absolute bottom-[-6px] left-0 h-0.5 w-0 bg-navy opacity-0"></li>
       </ul>
     </nav>
 
@@ -101,6 +103,36 @@ const isActive = (href: string) =>
 </header>
 
 <script>
+  // 상단 메뉴 밑줄: 마우스를 올린 메뉴로 미끄러지고, 떠나면 현재 페이지로 돌아옵니다
+  const navList = document.getElementById('main-nav');
+  const bar = document.getElementById('nav-bar');
+  if (navList && bar) {
+    const links = Array.from(navList.querySelectorAll<HTMLAnchorElement>('a'));
+    const active = navList.querySelector<HTMLAnchorElement>('a.nav-active');
+    const PAD = 12; // 링크 좌우 여백(px-3)만큼 안쪽으로
+    const moveTo = (a: HTMLAnchorElement | null) => {
+      if (!a) { bar.style.opacity = '0'; return; }
+      bar.style.opacity = '1';
+      bar.style.width = `${a.offsetWidth - PAD * 2}px`;
+      bar.style.transform = `translateX(${a.offsetLeft + PAD}px)`;
+    };
+    // 처음 위치는 애니메이션 없이 잡고, 그 뒤부터 부드럽게
+    if (active) { active.classList.remove('underline'); moveTo(active); }
+    requestAnimationFrame(() => {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        bar.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s ease';
+      }
+    });
+    links.forEach((a) => {
+      a.addEventListener('mouseenter', () => moveTo(a));
+      a.addEventListener('focus', () => moveTo(a));
+    });
+    navList.addEventListener('mouseleave', () => moveTo(active));
+    navList.addEventListener('focusout', (e) => { if (!navList.contains(e.relatedTarget as Node)) moveTo(active); });
+    window.addEventListener('resize', () => moveTo(active));
+    document.fonts?.ready.then(() => moveTo(active));
+  }
+
   const button = document.getElementById('menu-toggle');
   const menu = document.getElementById('mobile-menu');
   if (button && menu) {
