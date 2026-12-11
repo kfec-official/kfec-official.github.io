@@ -33,6 +33,14 @@ save(recolor(full, (255, 255, 255)), "kfec-logo-white.png", 400)
 save(recolor(mark, NAVY), "kfec-mark.png", 120)
 save(recolor(mark, (255, 255, 255)), "kfec-mark-white.png", 120)
 
+# 화면용 작은 크기 (홈페이지는 이 파일들을 씁니다. 빠르게 열리도록)
+def save_w(img, name, width):
+    img.resize((width, round(img.height * width / img.width)), Image.LANCZOS).save(f"public/images/{name}", optimize=True)
+
+save_w(recolor(full, (255, 255, 255)), "kfec-logo-white-720.png", 720)
+save_w(recolor(mark, NAVY), "kfec-mark-240.png", 240)
+save_w(recolor(mark, (255, 255, 255)), "kfec-mark-white-240.png", 240)
+
 # Open Graph 이미지 1200x630 (남색 배경 + 흰색 로고)
 og = Image.new("RGB", (1200, 630), NAVY)
 w = recolor(full, (255, 255, 255))

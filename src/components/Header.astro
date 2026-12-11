@@ -16,7 +16,7 @@ const isActive = (href: string) =>
   !href.includes('#') && (current === href || current.startsWith(`${href}/`));
 ---
 
-<div class="bg-navy-dark text-on-navy on-dark">
+<section aria-label="소속 및 바로가기" class="bg-navy-dark text-on-navy on-dark">
   <div class="container-page flex h-9 items-center justify-between text-xs">
     <p>{site.affiliation}</p>
     <ul class="flex items-center gap-4">
@@ -33,12 +33,12 @@ const isActive = (href: string) =>
       </li>
     </ul>
   </div>
-</div>
+</section>
 
 <header class="sticky top-0 z-50 border-b border-line bg-white">
   <div class="container-page flex h-[4.5rem] items-center justify-between">
     <a href={url('/')} class="flex items-center gap-3">
-      <img src={url('/images/kfec-mark.png')} alt="KFEC 홈" width="97" height="28" class="h-7 w-auto" />
+      <img src={url('/images/kfec-mark-240.png')} alt="KFEC 홈" width="97" height="28" class="h-7 w-auto" />
       <span class="hidden border-l border-line pl-3 leading-tight sm:block">
         <span class="block text-[0.8125rem] font-bold text-ink">경성대학교 금융투자학회</span>
         <span class="block font-display text-[0.6875rem] tracking-[0.08em] text-muted lg:hidden xl:block" lang="en">Kyungsung Finance &amp; Economics Club</span>
@@ -117,11 +117,14 @@ const isActive = (href: string) =>
       bar.style.transform = `translateX(${a.offsetLeft + PAD}px)`;
     };
     // 처음 위치는 애니메이션 없이 잡고, 그 뒤부터 부드럽게
-    if (active) { active.classList.remove('underline'); moveTo(active); }
+    if (active) active.classList.remove('underline');
     requestAnimationFrame(() => {
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        bar.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s ease';
-      }
+      moveTo(active);
+      requestAnimationFrame(() => {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          bar.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s ease';
+        }
+      });
     });
     links.forEach((a) => {
       a.addEventListener('mouseenter', () => moveTo(a));
