@@ -64,7 +64,7 @@ const lit = (b: B, bi: number) => {
       if (v < 0.17) {
         const t = rand(v * 4567 + r);
         // 일부 창문만 천천히 켜졌다 꺼졌다 (주기·시작 시점을 제각각으로)
-        const tw = t < 0.3 ? `--d:${(4 + rand(t * 77) * 6).toFixed(1)}s;--dl:-${(rand(t * 131) * 10).toFixed(1)}s` : undefined;
+        const tw = t < 0.08 ? `--d:${(10 + rand(t * 77) * 8).toFixed(1)}s;--dl:-${(rand(t * 131) * 18).toFixed(1)}s` : undefined;
         out.push({ x: b.x1 + c * cw + 2, y: b.top + r * rh + 1.5, w: cw - 4, h: Math.max(rh - 3.5, 2), o: 0.35 + rand(v * 999) * 0.5, tw });
       }
     }
@@ -202,7 +202,7 @@ const waves: [number, number, number][] = [
     .sk-reflect { animation: sk-reflect 6s ease-in-out infinite; }
     .sk-plane { animation: sk-plane 42s linear 2s infinite; }
   }
-  @keyframes sk-tw { 0%, 100% { opacity: 0.8; } 45% { opacity: 0.8; } 55%, 85% { opacity: 0.08; } }
+  @keyframes sk-tw { 0%, 60%, 100% { opacity: 0.7; } 75%, 88% { opacity: 0.25; } }
   @keyframes sk-star { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.12; } }
   @keyframes sk-blink { 0% { opacity: 1; } 50% { opacity: 0.15; } }
   @keyframes sk-wave { to { stroke-dashoffset: calc(var(--dir, 1) * var(--p, 112) * -1); } }
