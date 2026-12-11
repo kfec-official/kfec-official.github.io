@@ -19,7 +19,7 @@ const foundedYear = site.founded?.slice(0, 4);
 {groups.length === 0 ? (
   <p class="border border-line bg-white px-6 py-10 text-center text-muted">등록된 내용이 없습니다.</p>
 ) : (
-  <div class="space-y-8">
+  <div data-reveal-children class="space-y-8">
     {groups.map((g) => (
       <section class="grid gap-4 md:grid-cols-[9rem_1fr] md:gap-8">
         <Heading class="num font-display text-4xl font-black text-navy md:pt-3">

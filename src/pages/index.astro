@@ -3,12 +3,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ReportCard from '../components/ReportCard.astro';
 import YeouidoSkyline from '../components/YeouidoSkyline.astro';
+import MarketStrip from '../components/MarketStrip.astro';
+import achievements from '../data/achievements.json';
 import AchievementsByYear from '../components/AchievementsByYear.astro';
 import { url, getReports, getAchievementsByYear } from '../lib/utils';
 import site from '../data/site.json';
 import ActivityList from '../components/ActivityList.astro';
 
-const reports = (await getReports()).slice(0, 3);
+const allReports = await getReports();
+const reports = allReports.slice(0, 3);
+// 첫 화면 아래 실적 지표 (데이터 파일에서 자동 계산)
+const contestCount = (achievements as { category: string }[]).filter((a) => a.category === '공모전' || a.category === '대외활동').length;
+const stats = [
+  { label: '창립', value: site.founded.slice(0, 7), unit: '' },
+  { label: '리서치 보고서', value: String(allReports.length), unit: '편' },
+  { label: '공모전 · 대외활동', value: String(contestCount), unit: '건' },
+  { label: '정규 활동', value: '매주 수요일 17:00', unit: '' },
+];
 // 홈에는 가장 최근 연도만 표시
 const latestAchievements = getAchievementsByYear().slice(0, 1);
 ---
@@ -16,10 +27,12 @@ const latestAchievements = getAchievementsByYear().slice(0, 1);
 <BaseLayout
   description="경성대학교 금융투자학회 KFEC(경성대 금융투자학회) 공식 홈페이지. 경성대학교 상경대학 경제금융학부 소속으로 기업·산업·경제 분석 리서치, 실전 자산운용, 교내외 대회 활동을 합니다."
 >
+  <MarketStrip />
+
   <!-- 히어로 -->
   <section class="overflow-hidden bg-navy text-white on-dark" aria-labelledby="hero-title">
     <div class="container-page grid gap-10 pt-16 sm:pt-20 lg:grid-cols-[1fr_1.05fr] lg:items-end lg:gap-12 lg:pt-24">
-      <div class="lg:pb-24">
+      <div class="hero-in lg:pb-24">
         <img
           src={url('/images/kfec-logo-white.png')}
           alt="KFEC Kyungsung Finance & Economics Club"
@@ -39,26 +52,26 @@ const latestAchievements = getAchievementsByYear().slice(0, 1);
         </div>
       </div>
 
-      <figure class="-mx-5 sm:mx-0 bleed-right">
+      <figure class="hero-art -mx-5 sm:mx-0 bleed-right">
         <YeouidoSkyline />
         <figcaption class="sr-only">여의도 금융가</figcaption>
       </figure>
     </div>
 
     <div class="border-t border-white/15">
-      <dl class="container-page grid divide-y divide-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        <div class="py-5 sm:pr-8">
-          <dt class="text-xs text-on-navy">정규 활동</dt>
-          <dd class="num mt-1 font-bold">{site.meeting}</dd>
-        </div>
-        <div class="py-5 sm:px-8">
-          <dt class="text-xs text-on-navy">가입 자격</dt>
-          <dd class="mt-1 font-bold">경성대학교 학생 누구나</dd>
-        </div>
-        <div class="py-5 sm:pl-8">
-          <dt class="text-xs text-on-navy">소속</dt>
-          <dd class="mt-1 font-bold">{site.affiliation}</dd>
-        </div>
+      <dl class="container-page grid grid-cols-2 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <div class:list={['py-5 border-white/15', i % 2 === 1 && 'border-l border-white/15 pl-5 sm:pl-8', i >= 2 && 'border-t border-white/15 lg:border-t-0', i === 2 && 'lg:border-l lg:border-white/15 lg:pl-8', i === 0 && 'pr-5']}>
+            <dt class="text-xs text-on-navy">{s.label}</dt>
+            <dd class="num mt-1.5">
+              {s.unit ? (
+                <><span class="font-display text-3xl font-bold">{s.value}</span><span class="ml-1 text-sm font-bold">{s.unit}</span></>
+              ) : (
+                <span class="font-bold sm:text-lg">{s.value}</span>
+              )}
+            </dd>
+          </div>
+        ))}
       </dl>
     </div>
   </section>
@@ -77,7 +90,7 @@ const latestAchievements = getAchievementsByYear().slice(0, 1);
   <section aria-labelledby="research-title">
     <div class="container-page py-12 md:py-16">
       <SectionHeading title="Latest Research" desc="학회원이 직접 작성한 기업분석 · 산업분석 · 경제분석 보고서" id="research-title" moreHref="/research" />
-      <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul data-reveal-children class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {reports.map((r) => <li><ReportCard report={r} /></li>)}
       </ul>
     </div>

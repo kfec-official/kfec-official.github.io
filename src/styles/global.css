@@ -5,9 +5,11 @@
   --color-navy-dark: #042a5f;
   --color-ink: #0f1b2d;
   --color-paper: #f6f5f1;
-  --color-muted: #4b5563;
+  --color-muted: #434b58;
   --color-line: #dcdfe6;
   --color-on-navy: #c9d6ea;
+  --color-up: #b42318;
+  --color-down: #1d4ed8;
 
   --font-display: "Playfair Display", "Noto Serif KR", Georgia, serif;
   --font-serif: "Noto Serif KR", "Playfair Display", serif;
@@ -94,4 +96,38 @@
   .bleed-right {
     margin-right: calc(-1 * max(2rem, (100vw - 72rem) / 2 + 2rem));
   }
+}
+
+/* ===================== 움직임 (은은하게) ===================== */
+/* 휴대폰 메뉴: 판이 내려오고 항목이 차례로 */
+@keyframes kfec-drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes kfec-item { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes kfec-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes kfec-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  #mobile-menu:not(.hidden) { animation: kfec-drop 0.28s ease-out both; }
+  #mobile-menu:not(.hidden) li { animation: kfec-item 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(80ms + var(--i, 0) * 60ms); }
+
+  /* 첫 화면: 차례로 등장 */
+  .hero-in > * { animation: kfec-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero-in > :nth-child(1) { animation-delay: 0.05s; }
+  .hero-in > :nth-child(2) { animation-delay: 0.2s; }
+  .hero-in > :nth-child(3) { animation-delay: 0.35s; }
+  .hero-in > :nth-child(4) { animation-delay: 0.5s; }
+  .hero-art { animation: kfec-fade 1.4s ease-out 0.3s both; }
+
+  /* 스크롤하면 아래에서 살짝 떠오르기 (스크립트가 켜진 경우에만) */
+  .reveal-on [data-reveal],
+  .reveal-on [data-reveal-children] > * {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal-on [data-reveal].is-in,
+  .reveal-on [data-reveal-children].is-in > * { opacity: 1; transform: none; }
+}
+@media print {
+  .reveal-on [data-reveal], .reveal-on [data-reveal-children] > * { opacity: 1 !important; transform: none !important; }
 }

@@ -47,6 +47,10 @@ const orgJsonLd = {
           document.documentElement.dataset.view = 'desktop';
         }
       } catch (e) {}
+      // 스크롤 등장 효과: 지원하는 브라우저에서만 켜기 (안 되면 처음부터 모두 보임)
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('reveal-on');
+      }
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -100,6 +104,23 @@ const orgJsonLd = {
     </main>
     <Footer />
     <DownloadGuard />
+    <script is:inline>
+      (function () {
+        if (!document.documentElement.classList.contains('reveal-on')) return;
+        var els = document.querySelectorAll('[data-reveal], [data-reveal-children]');
+        els.forEach(function (el) {
+          if (el.hasAttribute('data-reveal-children')) {
+            Array.prototype.forEach.call(el.children, function (c, i) { c.style.setProperty('--d', Math.min(i, 8) * 70 + 'ms'); });
+          }
+        });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
     <script is:inline>
       (function () {
         // 휴대폰·태블릿인지 (화면이 PC 폭으로 바뀌어도 기기 기준으로 판단)

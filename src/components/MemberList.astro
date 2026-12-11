@@ -20,7 +20,7 @@ const cohorts = (members as Cohort[]).map((c) => {
   .sort((a, b) => (parseInt(b.cohort, 10) || 0) - (parseInt(a.cohort, 10) || 0));
 ---
 
-<div>
+<div data-reveal-children>
   {cohorts.map((c) => (
     <details class="group border-b border-line">
       <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-1 py-5 transition-colors hover:bg-white [&::-webkit-details-marker]:hidden">
