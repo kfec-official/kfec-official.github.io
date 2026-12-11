@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import site from '../data/site.json';
+import curriculum from '../data/curriculum.json';
 
 const requirements = ['신문 스크랩 10회', '기업 분석 보고서 1회', '교외 대회 1회', '강연 참여 1회'];
 const process = [
@@ -68,7 +69,34 @@ const info = [
     </div>
   </section>
 
-  <section aria-labelledby="completion-title">
+  <section aria-labelledby="curriculum-title">
+    <div class="container-page py-14 sm:py-20">
+      <SectionHeading title="Curriculum" desc="합격 후 수료까지, 3단계로 성장합니다." id="curriculum-title" />
+      <ol class="relative mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+        <span aria-hidden="true" class="absolute top-5 right-0 left-0 hidden h-px bg-navy md:block"></span>
+        {curriculum.map((c, i) => (
+          <li class="relative pl-14 md:pl-0">
+            {i < curriculum.length - 1 && <span aria-hidden="true" class="absolute top-10 bottom-[-2.5rem] left-5 w-px bg-line md:hidden"></span>}
+            <span class="num absolute top-0 left-0 flex h-10 w-10 items-center justify-center bg-navy font-display text-base font-bold text-white md:relative">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="pt-1.5 font-serif text-xl font-bold text-ink md:mt-6 md:pt-0">{c.title}</h3>
+            <p class="mt-2 text-sm text-muted">{c.desc}</p>
+            {c.items.length > 0 && (
+              <ul class="mt-4 space-y-1.5 border-l-2 border-navy pl-3 text-sm font-medium text-ink">
+                {c.items.map((it) => <li>{it}</li>)}
+              </ul>
+            )}
+            {c.when && (
+              <p class="num mt-4 inline-block border border-navy px-2.5 py-1 text-xs font-bold text-navy">{c.when}</p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-white" aria-labelledby="completion-title">
     <div class="container-page py-14 sm:py-20">
       <SectionHeading title="Completion" desc="1년 이상 활동하고, 아래 4가지 중 2가지 이상을 충족하면 수료합니다." id="completion-title" />
       <ol class="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
