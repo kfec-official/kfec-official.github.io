@@ -92,6 +92,12 @@ const WINDOW_SECONDS = 60;
     if (memory.length >= LIMIT) showWait();
   });
 
+  // 카카오톡·인스타그램·네이버 등 앱 안 브라우저는 '다운로드' 지정을 처리하지 못하는 경우가 많아
+  // 그런 곳에서는 PDF를 바로 열도록 합니다 (열린 화면에서 저장·공유 가능)
+  if (/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|everytimeApp|DaumApps|; wv\)/i.test(navigator.userAgent)) {
+    for (const a of buttons()) a.removeAttribute('download');
+  }
+
   // 다른 탭에서 한도를 넘긴 상태로 페이지를 연 경우
   if (recent().length >= LIMIT) showWait();
 </script>

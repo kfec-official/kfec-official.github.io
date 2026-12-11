@@ -83,7 +83,7 @@ export function getAchievementsByYear(): { year: string; items: Achievement[] }[
  * ① pdf: 항목에 적은 파일 → ② .md 파일과 같은 이름의 PDF
  * public/reports/ 에 실제로 파일이 있을 때만 주소와 용량을 돌려줍니다.
  */
-export function getReportPdf(report: CollectionEntry<'reports'>): { href: string; size: string } | undefined {
+export function getReportPdf(report: CollectionEntry<'reports'>): { href: string; size: string; filename: string } | undefined {
   const dir = path.join(process.cwd(), 'public', 'reports');
   const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
   const find = (name: string) => files.find((f) => f.toLowerCase() === name.toLowerCase());
@@ -97,5 +97,8 @@ export function getReportPdf(report: CollectionEntry<'reports'>): { href: string
   if (!file) return undefined;
   const bytes = fs.statSync(path.join(dir, file)).size;
   const size = bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)}MB` : `${Math.max(1, Math.round(bytes / 1024))}KB`;
-  return { href: url(`/reports/${encodeURIComponent(file)}`), size };
+  // 저장될 파일 이름: 한글이 들어가면 일부 브라우저가 이름을 무시하고 확장자 없는 'download' 로 저장하므로
+  // 영문·숫자로만 만듭니다 (예: KFEC_2026-11-18-apr.pdf)
+  const safe = file.replace(/\.pdf$/i, '').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'report';
+  return { href: url(`/reports/${encodeURIComponent(file)}`), size, filename: `KFEC_${safe}.pdf` };
 }
