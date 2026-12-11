@@ -40,8 +40,7 @@ async function naverStock(code) {
 }
 async function naverIndex(code) {
   const d = await getJson(`https://m.stock.naver.com/api/index/${code}/basic`);
-  const ch = num(d.fluctuationsRatio);
-  return { value: num(d.closePrice), change: Number.isFinite(ch) ? ch : null, time: d.localTradedAt };
+  return { value: num(d.closePrice), time: d.localTradedAt };
 }
 async function naverGold() {
   const d = await getJson('https://m.stock.naver.com/front-api/marketIndex/productDetail?category=metals&reutersCode=M04020000');
@@ -53,7 +52,6 @@ async function yahoo(sym) {
   if (!m || !(m.regularMarketPrice > 0)) throw new Error('가격 없음');
   return {
     price: m.regularMarketPrice, currency: m.currency, name: m.shortName || m.longName || sym,
-    prevClose: m.chartPreviousClose ?? m.previousClose ?? null,
     time: new Date(m.regularMarketTime * 1000).toISOString(), src: 'yahoo',
   };
 }
@@ -68,8 +66,7 @@ async function pool(items, size, fn) {
 const symbols = [...new Set(String(process.env.PRICE_SYMBOLS || '')
   .split(/[\s,;]+/).map((s) => s.trim()).filter(Boolean))];
 
-const out = { updatedAt: new Date().toISOString(), prices: {}, fx: {}, index: {}, indexChange: {}, fxChange: {}, gold: {}, errors: [] };
-const pctOf = (p, prev) => (p > 0 && prev > 0 ? (p / prev - 1) * 100 : null);
+const out = { updatedAt: new Date().toISOString(), prices: {}, fx: {}, index: {}, gold: {}, errors: [] };
 const tryIt = async (label, fn) => {
   try { await fn(); } catch (e) { out.errors.push(`${label}: ${e.message || e}`); }
 };
@@ -78,11 +75,10 @@ await pool(symbols, 4, (s) => tryIt(s, async () => {
   out.prices[s] = KR_CODE.test(s.toUpperCase()) ? await naverStock(s.toUpperCase()) : await yahoo(s);
 }));
 await pool([['USD', 'KRW=X'], ['JPY', 'JPYKRW=X'], ['EUR', 'EURKRW=X'], ['CNY', 'CNYKRW=X']], 4,
-  ([k, sym]) => tryIt(`환율 ${k}`, async () => { const y = await yahoo(sym); out.fx[k] = y.price; const c = pctOf(y.price, y.prevClose); if (c != null) out.fxChange[k] = c; }));
+  ([k, sym]) => tryIt(`환율 ${k}`, async () => { out.fx[k] = (await yahoo(sym)).price; }));
 await pool([['KOSPI', () => naverIndex('KOSPI')], ['KOSDAQ', () => naverIndex('KOSDAQ')],
-  ['S&P500', async () => { const y = await yahoo('^GSPC'); return { value: y.price, change: pctOf(y.price, y.prevClose) }; }],
-  ['NASDAQ', async () => { const y = await yahoo('^IXIC'); return { value: y.price, change: pctOf(y.price, y.prevClose) }; }]], 4,
-  ([k, fn]) => tryIt(`지수 ${k}`, async () => { const r = await fn(); out.index[k] = r.value; if (r.change != null) out.indexChange[k] = r.change; }));
+  ['S&P500', async () => ({ value: (await yahoo('^GSPC')).price })], ['NASDAQ', async () => ({ value: (await yahoo('^IXIC')).price })]], 4,
+  ([k, fn]) => tryIt(`지수 ${k}`, async () => { out.index[k] = (await fn()).value; }));
 await tryIt('국내 금', async () => { const g = await naverGold(); out.gold.krxPerGram = g.price; out.gold.time = g.time; });
 await tryIt('국제 금', async () => { out.gold.intlUsdOz = (await yahoo('GC=F')).price; });
 

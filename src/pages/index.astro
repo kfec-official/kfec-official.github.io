@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ReportCard from '../components/ReportCard.astro';
 import YeouidoSkyline from '../components/YeouidoSkyline.astro';
-import MarketStrip from '../components/MarketStrip.astro';
 import achievements from '../data/achievements.json';
 import AchievementsByYear from '../components/AchievementsByYear.astro';
 import { url, getReports, getAchievementsByYear } from '../lib/utils';
@@ -27,8 +26,6 @@ const latestAchievements = getAchievementsByYear().slice(0, 1);
 <BaseLayout
   description="경성대학교 금융투자학회 KFEC(경성대 금융투자학회) 공식 홈페이지. 경성대학교 상경대학 경제금융학부 소속으로 기업·산업·경제 분석 리서치, 실전 자산운용, 교내외 대회 활동을 합니다."
 >
-  <MarketStrip />
-
   <!-- 히어로 -->
   <section class="overflow-hidden bg-navy text-white on-dark" aria-labelledby="hero-title">
     <div class="container-page grid gap-10 pt-16 sm:pt-20 lg:grid-cols-[1fr_1.05fr] lg:items-end lg:gap-12 lg:pt-24">
