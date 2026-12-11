@@ -17,6 +17,7 @@
 | 리포트 PDF | `public/reports/` 폴더 |
 | Achievements (공모전 · 대외활동 · 진출) | `src/data/achievements.json` |
 | 주요 활동 목록 (What We Do) | `src/data/activities.json` |
+| 커리큘럼 (RECRUITMENT 페이지) | `src/data/curriculum.json` |
 | 멤버 명단 (MEMBERS 메뉴) | `src/data/members.json` |
 | 회장단 (MEMBERS 메뉴 · Leadership) | `src/data/leadership.json` |
 | 정규 활동 시간, 학회비, 카페·인스타그램 주소 | `src/data/site.json` |

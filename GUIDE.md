@@ -304,6 +304,12 @@ draft: true
 - 새 회장단이 생기면 이전 임기의 `"현재"`를 끝난 달(예: `2027.08`)로 바꿔 주세요.
 - 직책은 `roles`에 줄을 추가하면 됩니다. (예: `{ "title": "감사", "names": ["○○○"] }`)
 
+### 커리큘럼 (RECRUITMENT · Curriculum)
+**[커리큘럼 고치기 화면 열기](https://github.com/kfec-official/kfec-website/edit/main/src/data/curriculum.json)**
+
+단계 1개가 `{ }` 한 묶음이고, 적힌 순서대로 01, 02, 03 번호가 붙습니다.
+`items`(세부 활동 목록)와 `when`(일정)은 없으면 `[]`, `""` 로 비워 두세요.
+
 ### 주요 활동 목록 (About KFEC · What We Do)
 **[주요 활동 고치기 화면 열기](https://github.com/kfec-official/kfec-website/edit/main/src/data/activities.json)**
 
