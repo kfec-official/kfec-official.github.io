@@ -331,6 +331,30 @@ draft: true
 단계 1개가 `{ }` 한 묶음이고, 적힌 순서대로 01, 02, 03 번호가 붙습니다.
 `items`(세부 활동 목록)와 `when`(일정)은 없으면 `[]`, `""` 로 비워 두세요.
 
+### FAQ (RECRUITMENT · 자주 묻는 질문)
+
+**[FAQ 고치기 화면 열기](https://github.com/kfec-official/kfec-official.github.io/edit/main/src/data/faq.json)**
+
+질문 하나가 `{ "q": "질문", "a": "답" }` 한 묶음입니다. 파일에 적힌 순서대로 나옵니다.
+
+```json
+[
+  {
+    "q": "질문을 여기에 씁니다?",
+    "a": "답을 여기에 씁니다."
+  },
+  {
+    "q": "두 번째 질문?",
+    "a": "두 번째 답."
+  }
+]
+```
+
+- **추가하기:** 앞 묶음의 `}` 뒤에 쉼표(`,`)를 붙이고 새 묶음을 적습니다.
+- **빼기:** `{` 부터 `}` 까지 통째로 지웁니다. **마지막 묶음 뒤에는 쉼표가 없어야 합니다.**
+- 글 안에 큰따옴표(`"`)는 쓰지 마세요.
+- 모두 지워서 `[]` 로 만들면 FAQ 칸이 사라집니다.
+
 ### 주요 활동 목록 (About KFEC · What We Do)
 **[주요 활동 고치기 화면 열기](https://github.com/kfec-official/kfec-official.github.io/edit/main/src/data/activities.json)**
 
