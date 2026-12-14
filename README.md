@@ -141,7 +141,7 @@ npm run dev      # http://localhost:4321 에서 미리보기
 npm run build    # dist/ 폴더에 정적 사이트 생성
 ```
 
-- 기술 스택: Astro 5 + Tailwind CSS 4, 정적 사이트(SSG)
+- 기술 스택: Astro 7 + Tailwind CSS 4, 정적 사이트(SSG). Node.js 22.23.4 이상 필요
 - 로고: 원본은 프로젝트 루트의 `kfec_logo.png`. 원본을 바꾼 뒤 `python3 scripts/make-logos.py` (Pillow 필요)를 실행하면 남색·흰색 로고, 파비콘, Open Graph 이미지(`public/og-image.png`)가 다시 만들어집니다.
 - 배포 주소: `SITE_URL`, `BASE_PATH` 환경 변수로 결정 (`astro.config.mjs` 참고)
 - 색상·폰트: `src/styles/global.css` 의 `@theme`

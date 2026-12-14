@@ -8,7 +8,11 @@
 - 비개발자용 설명서: `GUIDE.md` / 개요: `README.md`
 
 ## 기술 · 배포
-- Astro 5 + Tailwind CSS 4(`@theme`, `@utility`), 정적 사이트. `npm run build` → `dist/`
+- Astro 7 + Tailwind CSS 4(`@theme`, `@utility`), 정적 사이트. `npm run build` → `dist/` (Node.js 22.23.4 이상)
+- 2026-12에 Astro 5 → 7로 올렸다. `astro.config.mjs` 의 `compressHTML: true` 는 지우지 않는다
+  (Astro 7 기본값은 글자 사이 띄어쓰기를 지워서 "카페, 인스타그램" 이 "카페,인스타그램" 처럼 붙는다).
+  `package.json` 의 `overrides`(css-what)는 보안 취약점 해결용이다.
+- 업그레이드나 큰 변경 뒤에는 이전 빌드와 화면을 픽셀 단위로 비교해 달라진 곳이 없는지 확인한다.
 - `main` 에 push 하면 GitHub Actions(`.github/workflows/deploy.yml`)가 GitHub Pages로 배포한다.
   배포 결과는 `gh run list -R kfec-official/kfec-official.github.io` 로 확인한다.
 - 주소·하위 경로는 `SITE_URL`, `BASE_PATH` 환경 변수로 정해진다. 링크는 반드시 `url()`(`src/lib/utils.ts`)로 만든다.

@@ -15,6 +15,9 @@ const base = process.env.BASE_PATH || '/';
 export default defineConfig({
   site,
   base,
+  // Astro 7부터 기본 공백 처리 방식이 바뀌어(JSX 규칙) 글자 사이 띄어쓰기가 사라지는 곳이 생겨,
+  // 이전(Astro 5)과 같은 방식으로 고정합니다.
+  compressHTML: true,
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
