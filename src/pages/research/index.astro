@@ -15,7 +15,7 @@ const filters = [
 // 리서치 페이지 맨 아래 안내 문구 (src/data/site.json 의 researchDisclaimer)
 const disclaimer: string[] = site.researchDisclaimer ?? [];
 // '학술·교육', '출처(…' 가 줄바꿈으로 갈라지지 않도록 (U+2060 단어 결합자)
-const keep = (t: string) => t.replace(/·/g, '\u2060·\u2060').replace(/([가-힣])\(/g, '$1\u2060(');
+const keep = (t: string) => t.replace(/·/g, '\u2060·\u2060').replace(/([가-힣])\(/g, '$1\u2060(').replace(/\)([가-힣])/g, ')\u2060$1');
 const count = (v: string) =>
   v === 'all' ? reports.length : reports.filter((r) => r.data.category === v).length;
 ---
