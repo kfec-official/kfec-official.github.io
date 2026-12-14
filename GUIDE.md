@@ -261,6 +261,7 @@ draft: true
 | `naverSiteVerification` | 네이버 서치어드바이저 인증 코드 (content="..." 안의 값만) |
 | `instagram` | 인스타그램 아이디 (예: `"@ksu_kfec"`) |
 | `instagramUrl` | 인스타그램 주소 |
+| `email` | 학회 이메일 (하단 CONTACT, RECRUITMENT 페이지 Contact에 표시. `""` 로 비우면 숨김) |
 | `footerNotice` | 모든 페이지 맨 아래 한 줄 안내 (투자 권유 아님 · 저작권) |
 | `researchDisclaimer` | 리서치 페이지 맨 아래 **DISCLAIMER** 문장들 (아래 설명 참고) |
 

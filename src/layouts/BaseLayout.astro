@@ -31,6 +31,7 @@ const orgJsonLd = {
   description,
   foundingDate: site.founded.replaceAll('.', '-'),
   parentOrganization: { '@type': 'CollegeOrUniversity', name: '경성대학교' },
+  ...(site.email ? { email: site.email } : {}),
   sameAs: [site.cafeUrl, site.instagramUrl],
 };
 ---

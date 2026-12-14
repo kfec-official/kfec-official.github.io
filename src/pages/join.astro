@@ -111,11 +111,11 @@ const info = [
   </section>
 
   <section class="bg-navy text-white on-dark" aria-labelledby="contact-title">
-    <div class="container-page flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between">
+    <div class="container-page flex flex-col gap-6 py-14 lg:flex-row lg:items-center lg:justify-between">
       <div>
         <h2 id="contact-title" lang="en" class="font-display text-3xl font-bold">Contact</h2>
       </div>
-      <div class="grid shrink-0 gap-3 sm:flex sm:flex-wrap">
+      <div class="grid gap-3 sm:flex sm:flex-wrap lg:shrink-0 lg:justify-end">
         <a href={site.cafeUrl} data-mobile-href={site.cafeMobileUrl} target="_blank" rel="noopener noreferrer" class="btn-light justify-between sm:justify-center">
           네이버 카페<span class="sr-only"> (새 창)</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
@@ -124,6 +124,12 @@ const info = [
           인스타그램 {site.instagram}<span class="sr-only"> (새 창)</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
         </a>
+        {site.email && (
+          <a href={`mailto:${site.email}`} class="btn-outline-light justify-between sm:justify-center">
+            이메일 {site.email}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" /><path d="M3 6l9 7 9-7" /></svg>
+          </a>
+        )}
       </div>
     </div>
   </section>
