@@ -61,7 +61,7 @@
 | 리포트 | `src/content/reports/*.md` (title, category, date만) + `public/reports/*.pdf` |
 | Achievements | `src/data/achievements.json` |
 | 회장단 · 명단 | `src/data/leadership.json`, `src/data/members.json` |
-| 커리큘럼 · 주요 활동 | `src/data/curriculum.json`, `src/data/activities.json` |
+| 커리큘럼 · 주요 활동 · FAQ | `src/data/curriculum.json`, `src/data/activities.json`, `src/data/faq.json` |
 | 기본 정보 · 인증 코드 · 안내 문구 | `src/data/site.json` |
 
 데이터 파일의 구조를 바꾸면 `GUIDE.md` 의 설명도 함께 고친다.

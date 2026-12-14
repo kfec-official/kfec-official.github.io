@@ -4,6 +4,8 @@ import PageHeader from '../components/PageHeader.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import site from '../data/site.json';
 import curriculum from '../data/curriculum.json';
+import FaqList from '../components/FaqList.astro';
+import faq from '../data/faq.json';
 
 const requirements = ['신문 스크랩 10회', '기업 분석 보고서 1회', '교외 대회 1회', '강연 참여 1회'];
 const process = [
@@ -109,6 +111,13 @@ const info = [
       </ol>
     </div>
   </section>
+
+  {faq.length > 0 && (
+    <section class="container-page py-12 sm:py-16" aria-labelledby="faq-title">
+      <SectionHeading title="FAQ" desc="지원 전 자주 묻는 질문입니다." id="faq-title" />
+      <FaqList />
+    </section>
+  )}
 
   <section class="bg-navy text-white on-dark" aria-labelledby="contact-title">
     <div class="container-page flex flex-col gap-6 py-14 lg:flex-row lg:items-center lg:justify-between">

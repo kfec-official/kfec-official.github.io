@@ -18,6 +18,7 @@
 | Achievements (공모전 · 대외활동 · 진출) | `src/data/achievements.json` |
 | 주요 활동 목록 (What We Do) | `src/data/activities.json` |
 | 커리큘럼 (RECRUITMENT 페이지) | `src/data/curriculum.json` |
+| FAQ (RECRUITMENT 페이지) | `src/data/faq.json` |
 | 멤버 명단 (MEMBERS 메뉴) | `src/data/members.json` |
 | 회장단 (MEMBERS 메뉴 · Leadership) | `src/data/leadership.json` |
 | 정규 활동 시간, 학회비, 카페·인스타그램 주소, 리서치 DISCLAIMER · 하단 안내 문구 | `src/data/site.json` |
