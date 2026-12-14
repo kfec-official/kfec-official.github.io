@@ -5,6 +5,7 @@
 
 - 사이트: https://kfec-official.github.io/
 - 저장소: `kfec-official/kfec-official.github.io` (공개). 2026-12에 `kfec-website` 에서 이름을 바꿨다.
+  예전 주소(`/kfec-website/...`)는 `src/pages/kfec-website/[...path].astro`(페이지)와 `404.astro`(PDF 등)가 새 주소로 옮겨 준다. 검색 결과에서 예전 주소가 사라질 때까지 지우지 않는다.
 - 비개발자용 설명서: `GUIDE.md` / 개요: `README.md`
 
 ## 기술 · 배포

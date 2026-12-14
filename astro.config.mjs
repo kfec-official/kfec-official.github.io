@@ -18,7 +18,8 @@ export default defineConfig({
   // Astro 7부터 기본 공백 처리 방식이 바뀌어(JSX 규칙) 글자 사이 띄어쓰기가 사라지는 곳이 생겨,
   // 이전(Astro 5)과 같은 방식으로 고정합니다.
   compressHTML: true,
-  integrations: [sitemap()],
+  // 예전 주소 안내 페이지(/kfec-website/...)는 사이트맵에서 뺍니다
+  integrations: [sitemap({ filter: (page) => !page.includes('/kfec-website/') })],
   vite: {
     plugins: [tailwindcss()],
   },

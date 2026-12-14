@@ -11,3 +11,11 @@ import { url } from '../lib/utils';
     <a href={url('/')} class="btn-primary mt-8">홈으로</a>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  // 예전 주소(/kfec-website/...)의 다른 경로(PDF 등)로 들어온 경우 새 주소로 옮겨 줍니다
+  (function () {
+    var p = location.pathname;
+    if (p.indexOf('/kfec-website/') === 0) location.replace(p.slice('/kfec-website'.length) + location.search + location.hash);
+  })();
+</script>

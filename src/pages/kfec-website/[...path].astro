@@ -1,0 +1,30 @@
+---
+// 예전 주소(https://kfec-official.github.io/kfec-website/...)로 들어오면 새 주소로 바로 옮겨 줍니다.
+// 저장소 이름을 바꾸기 전(2026-12)에 쓰던 주소가 검색 결과·북마크에 남아 있어서 만든 안내 페이지입니다.
+// 구글도 이 페이지를 '주소가 옮겨졌다'는 뜻으로 이해해 검색 결과를 새 주소로 바꿉니다.
+import { url } from '../../lib/utils';
+
+export function getStaticPaths() {
+  return ['', 'about', 'research', 'awards', 'members', 'join'].map((p) => ({
+    params: { path: p || undefined },
+  }));
+}
+
+const { path } = Astro.params;
+const target = new URL(url(path ? `/${path}/` : '/'), Astro.site).href;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KFEC | 주소가 바뀌었습니다</title>
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script is:inline define:vars={{ target }}>location.replace(target + location.search + location.hash);</script>
+  </head>
+  <body style="font-family: sans-serif; padding: 2rem; color: #0F1B2D; background: #F6F5F1;">
+    <p>KFEC 홈페이지 주소가 바뀌었습니다. <a href={target} style="color: #06377B;">새 주소로 이동</a></p>
+  </body>
+</html>
