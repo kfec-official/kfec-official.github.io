@@ -261,8 +261,28 @@ draft: true
 | `naverSiteVerification` | 네이버 서치어드바이저 인증 코드 (content="..." 안의 값만) |
 | `instagram` | 인스타그램 아이디 (예: `"@ksu_kfec"`) |
 | `instagramUrl` | 인스타그램 주소 |
+| `footerNotice` | 모든 페이지 맨 아래 한 줄 안내 (투자 권유 아님 · 저작권) |
+| `researchDisclaimer` | 리서치 페이지 맨 아래 **DISCLAIMER** 문장들 (아래 설명 참고) |
 
 큰따옴표 안의 글자만 바꾸고 → **Commit changes...** → **Commit changes**
+
+### DISCLAIMER 문장 고치기 (`researchDisclaimer`)
+
+대괄호 `[ ]` 안에 문장이 하나씩 큰따옴표로 들어 있고, **한 문장이 화면의 한 줄(• 표시)** 이 됩니다.
+
+```json
+  "researchDisclaimer": [
+    "첫 번째 문장입니다.",
+    "두 번째 문장입니다.",
+    "마지막 문장입니다."
+  ]
+```
+
+- **고치기:** 큰따옴표 안의 글자만 바꿉니다.
+- **추가하기:** 앞 줄 끝에 쉼표(`,`)를 붙이고, 새 줄에 `"새 문장."` 을 적습니다.
+- **빼기:** 그 줄을 통째로 지웁니다. **마지막 문장 뒤에는 쉼표가 없어야 합니다.**
+- 문장 안에 큰따옴표(`"`)는 쓰지 마세요. 필요하면 작은따옴표(`'`)나 『 』를 쓰세요.
+- 모두 지워서 `[]` 로 만들면 DISCLAIMER 칸이 사라집니다.
 
 ### 멤버 명단 (MEMBERS 메뉴)
 **[멤버 명단 고치기 화면 열기](https://github.com/kfec-official/kfec-official.github.io/edit/main/src/data/members.json)**

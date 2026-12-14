@@ -20,7 +20,7 @@
 | 커리큘럼 (RECRUITMENT 페이지) | `src/data/curriculum.json` |
 | 멤버 명단 (MEMBERS 메뉴) | `src/data/members.json` |
 | 회장단 (MEMBERS 메뉴 · Leadership) | `src/data/leadership.json` |
-| 정규 활동 시간, 학회비, 카페·인스타그램 주소 | `src/data/site.json` |
+| 정규 활동 시간, 학회비, 카페·인스타그램 주소, 리서치 DISCLAIMER · 하단 안내 문구 | `src/data/site.json` |
 
 > 대괄호로 된 글자(`[기업명]`, `[대회명]`, `[±0.00%]` 등)는 **아직 채우지 않은 자리표시**입니다. 실제 내용으로 바꿔 주세요.
 
@@ -93,7 +93,7 @@ date: 2026-12-01      # 기준일(기업분석은 주가 기준일) — 화면�
 - 진출 현황에는 이름과 부서를 적지 않습니다.
 
 ## 3. 기타 정보 (`src/data/site.json`)
-정규 활동 시간(`meeting`), 학회비(`fee`), 면제 대상(`feeExemption`), 네이버 카페 주소(`cafeUrl`), 인스타그램 계정(`instagram`, `instagramUrl`)을 바꿀 수 있습니다.
+정규 활동 시간(`meeting`), 학회비(`fee`), 면제 대상(`feeExemption`), 네이버 카페 주소(`cafeUrl`), 인스타그램 계정(`instagram`, `instagramUrl`), 하단 안내 문구(`footerNotice`), 리서치 DISCLAIMER(`researchDisclaimer`)를 바꿀 수 있습니다.
 
 ### 저장했는데 사이트가 안 바뀌어요
 저장소의 **Actions** 탭을 확인하세요. 빨간 ✕ 표시가 있다면 대부분 아래 중 하나입니다.
@@ -132,6 +132,8 @@ date: 2026-12-01      # 기준일(기업분석은 주가 기준일) — 화면�
 
 ## 개발자용 메모
 
+> 작업을 이어받는다면 먼저 **[CLAUDE.md](CLAUDE.md)** (지켜 온 규칙·결정 사항 정리)를 읽으세요.
+
 ```bash
 npm install      # 처음 한 번
 npm run dev      # http://localhost:4321 에서 미리보기
@@ -143,6 +145,7 @@ npm run build    # dist/ 폴더에 정적 사이트 생성
 - 배포 주소: `SITE_URL`, `BASE_PATH` 환경 변수로 결정 (`astro.config.mjs` 참고)
 - 색상·폰트: `src/styles/global.css` 의 `@theme`
 - 사이트맵: `@astrojs/sitemap` 이 `sitemap-index.xml` 생성, `robots.txt` 는 `src/pages/robots.txt.ts`
+- PDF 휴대폰 번호 지우기: `pip install pymupdf` 후 `python3 scripts/redact-phones.py 원본.pdf 결과.pdf` (그림으로만 된 PDF는 눈으로 확인)
 
 ### 실전자산운용 관리 프로그램 (내부용)
 - `tools/portfolio-manager/` — 운영진이 내려받아 쓰는 프로그램입니다. 홈페이지에는 올라가지 않습니다. 사용법은 [그 폴더의 README](tools/portfolio-manager/README.md)를 보세요.

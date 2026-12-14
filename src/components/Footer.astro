@@ -59,7 +59,7 @@ const menu = [
 
   <div class="border-t border-white/15">
     <div class="container-page flex flex-col gap-2 pt-6 pb-20 text-xs sm:pb-24 sm:flex-row sm:items-center sm:justify-between">
-      <p>KFEC의 리서치 자료는 학습 목적으로 작성되었으며 투자 권유가 아닙니다. 모든 자료의 저작권은 KFEC와 작성자에게 있습니다.</p>
+      {site.footerNotice && <p>{site.footerNotice}</p>}
       <p class="flex items-center gap-4">
         <button type="button" data-view-toggle class="hidden underline underline-offset-4 hover:text-white">PC 버전으로 보기</button>
         <span class="num" lang="en">© 2026 KFEC. All rights reserved.</span>
