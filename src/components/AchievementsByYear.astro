@@ -33,7 +33,7 @@ const foundedYear = site.founded?.slice(0, 4);
             <li class="grid grid-cols-1 gap-y-1.5 sm:items-center sm:gap-y-2 px-5 py-4 sm:grid-cols-[5.5rem_1fr_auto] sm:gap-x-6">
               <p class="text-xs font-bold text-navy"><span class="sr-only">분류: </span>{a.category}</p>
               <div>
-                <p class="font-bold text-ink">{keep(a.title)}</p>
+                <p class="font-bold text-ink text-balance">{keep(a.title)}</p>
                 {a.host && <p class="mt-0.5 text-sm text-muted">{a.host}</p>}
               </div>
               {a.result ? (
