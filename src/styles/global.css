@@ -29,6 +29,14 @@
     font-weight: 700;
     letter-spacing: -0.01em;
   }
+  /* 줄바꿈을 보기 좋게: 마지막 줄에 단어 하나만 남지 않도록(pretty),
+     제목·짧은 글은 줄 길이를 고르게(balance). 지원하지 않는 브라우저는 그대로 표시됩니다. */
+  p, li, dd, dt, figcaption, blockquote {
+    text-wrap: pretty;
+  }
+  h1, h2, h3, h4, summary {
+    text-wrap: balance;
+  }
   :focus-visible {
     outline: 3px solid var(--color-navy);
     outline-offset: 2px;
