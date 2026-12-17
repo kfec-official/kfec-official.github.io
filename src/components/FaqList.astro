@@ -2,7 +2,9 @@
 // 자주 묻는 질문 (src/data/faq.json). 질문을 누르면 답이 펼쳐집니다.
 import faq from '../data/faq.json';
 
-const items = (faq as { q: string; a: string }[]).filter((f) => f.q && f.a);
+// '1년(2학기)' 처럼 괄호 앞뒤가 줄바꿈으로 갈라지지 않도록 (U+2060 단어 결합자)
+const keep = (t: string) => t.replace(/([가-힣0-9])\(/g, '$1\u2060(').replace(/\)([가-힣])/g, ')\u2060$1');
+const items = (faq as { q: string; a: string }[]).filter((f) => f.q && f.a).map((f) => ({ q: keep(f.q), a: keep(f.a) }));
 ---
 
 <div data-reveal-children class="mt-6 border-t border-line">

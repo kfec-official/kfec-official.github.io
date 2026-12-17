@@ -18,7 +18,7 @@ const info = [
   { label: '가입 자격', value: '경성대학교 학생 누구나' },
   { label: '학회비', value: site.fee, note: site.feeExemption },
   { label: '정규 활동', value: site.meeting },
-  { label: '활동 기간', value: '1년 이상 활동 필수', note: '수료를 위한 필수 조건' },
+  { label: '활동 기간', value: '1년\u2060(2학기) 이상 활동 필수', note: '1년 6개월\u2060(3학기) 활동 권장' },
 ];
 ---
 
@@ -100,7 +100,7 @@ const info = [
 
   <section class="bg-white" aria-labelledby="completion-title">
     <div class="container-page py-12 sm:py-16">
-      <SectionHeading title="Completion" desc="1년 이상 활동하고, 아래 4가지 중 2가지 이상을 충족하면 수료합니다." id="completion-title" />
+      <SectionHeading title="Completion" desc={"1년\u2060(2학기) 이상 활동하고, 아래 4가지 중 2가지 이상을 충족하면 수료합니다."} id="completion-title" />
       <ol data-reveal-children class="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {requirements.map((r, i) => (
           <li class="bg-white p-6">
