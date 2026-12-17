@@ -10,7 +10,7 @@ const { groups, headingLevel = 'h3' } = Astro.props;
 const Heading = headingLevel;
 
 // "네트워크(BUFF)"처럼 한글 바로 뒤의 괄호 앞에서 줄이 바뀌지 않도록 (U+2060 단어 결합자)
-const keep = (t: string) => t.replace(/([가-힣])\(/g, '$1\u2060(');
+const keep = (t: string) => t.replace(/·/g, '\u2060·\u2060').replace(/([가-힣])\(/g, '$1\u2060(');
 
 // 창립 연도 칸에 창립 표시를 따로 붙입니다 (site.json 의 founded, 예: "2025.09.01")
 const foundedYear = site.founded?.slice(0, 4);
@@ -19,12 +19,12 @@ const foundedYear = site.founded?.slice(0, 4);
 {groups.length === 0 ? (
   <p class="border border-line bg-white px-6 py-10 text-center text-muted">등록된 내용이 없습니다.</p>
 ) : (
-  <div data-reveal-children class="ach-timeline relative space-y-8 md:pl-10">
+  <div data-reveal-children class="ach-timeline relative space-y-8 pl-6 md:pl-10">
     <!-- 연도를 잇는 세로선: 화면에 들어오면 위에서 아래로 그려짐 -->
-    <span class="ach-line pointer-events-none absolute top-5 bottom-2 left-[5px] hidden w-px bg-navy/30 md:block" aria-hidden="true"></span>
+    <span class="ach-line pointer-events-none absolute top-4 bottom-2 left-[4px] w-px bg-navy/30 md:top-5 md:left-[5px]" aria-hidden="true"></span>
     {groups.map((g) => (
       <section class="relative grid gap-4 md:grid-cols-[9rem_1fr] md:gap-8">
-        <span class="absolute top-[1.15rem] -left-10 hidden h-[11px] w-[11px] bg-navy md:block" aria-hidden="true"></span>
+        <span class="absolute top-[0.95rem] -left-6 h-[9px] w-[9px] bg-navy md:top-[1.15rem] md:-left-10 md:h-[11px] md:w-[11px]" aria-hidden="true"></span>
         <Heading class="num font-display text-4xl font-black text-navy md:pt-3">
           {g.year}<span class="sr-only">년 Achievements</span>
         </Heading>
