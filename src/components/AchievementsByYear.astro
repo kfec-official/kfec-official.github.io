@@ -34,7 +34,7 @@ const isFinal = (a: Achievement) => (a.result ?? '').includes('최종합격');
         <ul class="divide-y divide-line border-t-2 border-navy border-b border-b-line bg-white">
           {g.items.map((a) => (
             <li class:list={['grid grid-cols-1 gap-y-1.5 sm:items-center sm:gap-y-2 px-5 py-4 sm:grid-cols-[5.5rem_1fr_auto] sm:gap-x-6', isFinal(a) && 'bg-[#EEF3FA] shadow-[inset_3px_0_0_var(--color-navy)]']}>
-              <p class="text-xs font-bold text-navy"><span class="sr-only">분류: </span>{a.category}</p>
+              <p class="text-[0.8125rem] font-bold text-navy"><span class="sr-only">분류: </span>{a.category}</p>
               <div>
                 <p class="font-bold text-ink text-balance">{keep(a.title)}</p>
                 {a.host && <p class="mt-0.5 text-sm text-muted">{a.host}</p>}

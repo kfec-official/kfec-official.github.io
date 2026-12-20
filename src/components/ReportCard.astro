@@ -26,8 +26,8 @@ const style = {
   </div>
 
   <!-- 표지 본문 -->
-  <div class="relative flex flex-1 flex-col overflow-hidden px-6 pt-7 pb-24">
-    <svg class="pointer-events-none absolute right-5 bottom-4 h-16 w-28 text-line transition-colors group-hover:text-on-navy" viewBox="0 0 144 80" fill="none" aria-hidden="true">
+  <div class="relative flex flex-1 flex-col overflow-hidden px-6 pt-6 pb-16 sm:pt-7 sm:pb-24">
+    <svg class="pointer-events-none absolute right-5 bottom-3 h-12 w-[5.25rem] text-line sm:bottom-4 sm:h-16 sm:w-28 transition-colors group-hover:text-on-navy" viewBox="0 0 144 80" fill="none" aria-hidden="true">
       {style.deco === 'bars' && (
         <g fill="currentColor">
           <rect x="4" y="52" width="16" height="28" /><rect x="28" y="40" width="16" height="40" /><rect x="52" y="46" width="16" height="34" />
@@ -48,7 +48,7 @@ const style = {
         </g>
       )}
     </svg>
-    <p class="flex items-center gap-2 text-xs font-bold text-navy">
+    <p class="flex items-center gap-2 text-[0.8125rem] font-bold text-navy">
       <span class="h-px w-5 bg-navy" aria-hidden="true"></span>{category}
     </p>
     <Heading class="mt-4 font-serif text-[1.75rem] font-bold leading-tight text-ink sm:text-[2rem]">{title}</Heading>
@@ -59,7 +59,7 @@ const style = {
   <div class="flex items-center justify-between gap-4 border-t border-line px-6 py-4">
     {pdf ? (
       <>
-        <span class="num flex items-center gap-2 text-xs text-muted">
+        <span class="num flex items-center gap-2 text-[0.8125rem] text-muted">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></svg>
           PDF · {pdf.size}
         </span>

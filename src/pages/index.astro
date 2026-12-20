@@ -48,15 +48,15 @@ const latestAchievements = getAchievementsByYear().slice(0, 1);
     <div class="border-t border-white/15">
       <dl class="container-page grid divide-y divide-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         <div class="py-5 sm:pr-8">
-          <dt class="text-xs text-on-navy">정규 활동</dt>
+          <dt class="text-[0.8125rem] text-on-navy">정규 활동</dt>
           <dd class="num mt-1 font-bold">{site.meeting}</dd>
         </div>
         <div class="py-5 sm:px-8">
-          <dt class="text-xs text-on-navy">가입 자격</dt>
+          <dt class="text-[0.8125rem] text-on-navy">가입 자격</dt>
           <dd class="mt-1 font-bold">경성대학교 학생 누구나</dd>
         </div>
         <div class="py-5 sm:pl-8">
-          <dt class="text-xs text-on-navy">소속</dt>
+          <dt class="text-[0.8125rem] text-on-navy">소속</dt>
           <dd class="mt-1 font-bold">{site.affiliationUrl ? (<a href={site.affiliationUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 underline decoration-white/40 underline-offset-4 hover:decoration-white">{site.affiliation}<span class="sr-only"> 홈페이지 (새 창)</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></a>) : site.affiliation}</dd>
         </div>
       </dl>
