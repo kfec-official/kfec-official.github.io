@@ -14,6 +14,9 @@ const keep = (t: string) => t.replace(/·/g, '\u2060·\u2060').replace(/([가-�
 
 // 창립 연도 칸에 창립 표시를 따로 붙입니다 (site.json 의 founded, 예: "2025.09.01")
 const foundedYear = site.founded?.slice(0, 4);
+
+// '최종합격' 칸은 배경·왼쪽 선·채운 표로 따로 강조합니다
+const isFinal = (a: Achievement) => (a.result ?? '').includes('최종합격');
 ---
 
 {groups.length === 0 ? (
@@ -30,7 +33,7 @@ const foundedYear = site.founded?.slice(0, 4);
         </Heading>
         <ul class="divide-y divide-line border-t-2 border-navy border-b border-b-line bg-white">
           {g.items.map((a) => (
-            <li class="grid grid-cols-1 gap-y-1.5 sm:items-center sm:gap-y-2 px-5 py-4 sm:grid-cols-[5.5rem_1fr_auto] sm:gap-x-6">
+            <li class:list={['grid grid-cols-1 gap-y-1.5 sm:items-center sm:gap-y-2 px-5 py-4 sm:grid-cols-[5.5rem_1fr_auto] sm:gap-x-6', isFinal(a) && 'bg-[#EEF3FA] shadow-[inset_3px_0_0_var(--color-navy)]']}>
               <p class="text-xs font-bold text-navy"><span class="sr-only">분류: </span>{a.category}</p>
               <div>
                 <p class="font-bold text-ink text-balance">{keep(a.title)}</p>
@@ -38,7 +41,14 @@ const foundedYear = site.founded?.slice(0, 4);
               </div>
               {a.result ? (
                 <p class="mt-1 sm:mt-0 sm:shrink-0">
-                  <span class="inline-block border border-navy px-3 py-1 text-sm font-bold text-navy">{a.result}</span>
+                  {isFinal(a) ? (
+                    <span class="inline-flex items-center gap-1.5 border border-navy bg-navy px-3 py-1 text-sm font-bold text-white">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                      {a.result}
+                    </span>
+                  ) : (
+                    <span class="inline-block border border-navy px-3 py-1 text-sm font-bold text-navy">{a.result}</span>
+                  )}
                 </p>
               ) : (
                 <span class="hidden sm:block" aria-hidden="true"></span>
