@@ -57,7 +57,7 @@ const latestAchievements = getAchievementsByYear().slice(0, 1);
         </div>
         <div class="py-5 sm:pl-8">
           <dt class="text-xs text-on-navy">소속</dt>
-          <dd class="mt-1 font-bold">{site.affiliation}</dd>
+          <dd class="mt-1 font-bold">{site.affiliationUrl ? (<a href={site.affiliationUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 underline decoration-white/40 underline-offset-4 hover:decoration-white">{site.affiliation}<span class="sr-only"> 홈페이지 (새 창)</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></a>) : site.affiliation}</dd>
         </div>
       </dl>
     </div>

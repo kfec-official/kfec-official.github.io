@@ -255,6 +255,8 @@ draft: true
 | `meeting` | 정규 활동 시간 (예: `"매주 수요일 17:00"`) |
 | `fee` | 학회비 |
 | `feeExemption` | 학회비 면제 대상 |
+| `affiliationShort` | 휴대폰 맨 위 띠에 보이는 짧은 소속 이름 (예: `"경성대학교 경제금융학부"`) |
+| `affiliationUrl` | 소속 학과(경제금융학부) 홈페이지 주소 — 소속 이름을 누르면 열림. `""` 로 비우면 링크 없이 글자만 표시 |
 | `cafeUrl` | 네이버 카페 주소 |
 | `cafeRecruitUrl` | 가입 안내 Process 칸의 "네이버 카페" 링크 (모집 공지 게시판 주소) |
 | `googleSiteVerification` | 구글 서치 콘솔 인증 코드 (content="..." 안의 값만) |

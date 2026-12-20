@@ -9,7 +9,7 @@ import { url } from '../lib/utils';
 const facts = [
   { label: '학회명', value: `${site.koreanName} (${site.name})` },
   { label: '창립', value: site.founded },
-  { label: '소속', value: site.affiliation },
+  { label: '소속', value: site.affiliation, href: site.affiliationUrl },
   { label: '정규 활동', value: site.meeting },
   { label: '가입 자격', value: '경성대학교 학생 누구나' },
 ];
@@ -30,7 +30,7 @@ const facts = [
       {facts.map((f) => (
         <div class="border-b border-line py-5 last:border-b-0 sm:border-b-0">
           <dt class="text-sm font-bold text-navy">{f.label}</dt>
-          <dd class="num mt-1.5 font-medium">{f.value}</dd>
+          <dd class="num mt-1.5 font-medium">{f.href ? (<a href={f.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">{f.value}<span class="sr-only"> 홈페이지 (새 창)</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></a>) : f.value}</dd>
         </div>
       ))}
     </dl>

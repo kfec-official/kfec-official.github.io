@@ -23,7 +23,7 @@ const menu = [
         loading="lazy"
       />
       <p class="mt-6 text-sm font-bold text-white">{site.koreanName}</p>
-      <p class="mt-1 text-sm">{site.affiliation}</p>
+      <p class="mt-1 text-sm">{site.affiliationUrl ? (<a href={site.affiliationUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white hover:underline underline-offset-4">{site.affiliation}<span class="sr-only"> 홈페이지 (새 창)</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></a>) : site.affiliation}</p>
       <p class="num mt-1 text-sm">정규 활동 · {site.meeting}</p>
     </div>
 
