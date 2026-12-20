@@ -17,7 +17,7 @@ const isActive = (href: string) =>
 ---
 
 <section aria-label="소속 및 바로가기" class="bg-navy-dark text-on-navy on-dark">
-  <div class="container-page flex h-9 items-center justify-between gap-4 text-xs">
+  <div class="container-page flex h-9 items-center justify-between gap-4 text-xs sm:text-[0.8125rem]">
     <p class="min-w-0 truncate">{site.affiliationUrl ? (<a href={site.affiliationUrl} target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline underline-offset-4"><span class="sm:hidden">{site.affiliationShort || site.affiliation}</span><span class="hidden sm:inline">{site.affiliation}</span><span class="sr-only"> 홈페이지 (새 창)</span></a>) : <Fragment><span class="sm:hidden">{site.affiliationShort || site.affiliation}</span><span class="hidden sm:inline">{site.affiliation}</span></Fragment>}</p>
     <ul class="flex shrink-0 items-center gap-4">
       <li>
