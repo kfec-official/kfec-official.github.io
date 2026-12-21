@@ -2,6 +2,12 @@
 import { url } from '../lib/utils';
 import site from '../data/site.json';
 
+// 저작권 연도: 창립 연도(site.json 의 founded)부터 올해까지 자동 표시 (예: 2025–2027)
+// 사이트가 평일마다 자동으로 다시 만들어지므로 해가 바뀌면 저절로 갱신됩니다.
+const foundedYear = (site.founded ?? '').slice(0, 4);
+const thisYear = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Seoul', year: 'numeric' }).format(new Date());
+const copyrightYears = !foundedYear || foundedYear === thisYear ? thisYear : `${foundedYear}–${thisYear}`;
+
 const menu = [
   { label: 'ABOUT', href: '/about' },
   { label: 'RESEARCH', href: '/research' },
@@ -69,7 +75,7 @@ const menu = [
       {site.footerNotice && <p>{site.footerNotice}</p>}
       <p class="flex items-center gap-4">
         <button type="button" data-view-toggle class="hidden underline underline-offset-4 hover:text-white">PC 버전으로 보기</button>
-        <span class="num" lang="en">© 2026 KFEC. All rights reserved.</span>
+        <span class="num" lang="en">© {copyrightYears} KFEC. All rights reserved.</span>
       </p>
     </div>
   </div>
