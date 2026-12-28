@@ -97,8 +97,8 @@ const waves: [number, number, number][] = [
 ];
 ---
 
-<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="skyline-title" class="block h-auto w-full">
-  <title id="skyline-title">여의도 금융가 야경 스카이라인 일러스트</title>
+<!-- 이미지 설명은 aria-label 로 둡니다 (SVG 안에 title 태그를 두면 네이버가 페이지 제목이 2개라고 진단함) -->
+<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="여의도 금융가 야경 스카이라인 일러스트" class="block h-auto w-full">
   <defs>
     {front.map((b) => <clipPath id={`clip-${b.id}`}><path d={b.d} /></clipPath>)}
     <clipPath id="clip-river"><rect x="0" y={GROUND} width={W} height={H - GROUND} /></clipPath>
