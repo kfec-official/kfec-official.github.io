@@ -17,7 +17,7 @@
 - `main` 에 push 하면 GitHub Actions(`.github/workflows/deploy.yml`)가 GitHub Pages로 배포한다.
   배포 결과는 `gh run list -R kfec-official/kfec-official.github.io` 로 확인한다.
 - 주소·하위 경로는 `SITE_URL`, `BASE_PATH` 환경 변수로 정해진다. 링크는 반드시 `url()`(`src/lib/utils.ts`)로 만든다.
-- 평일 2회 예약 배포는 내부 자산운용 프로그램용 시세 파일(`prices.json`)을 만들기 위한 것이다.
+- 예약 배포와 시세 파일(`prices.json`) 자동 생성은 운영진 요청으로 2026-12에 없앴다. 저작권 연도는 `Footer.astro` 의 스크립트가 볼 때마다 맞춘다.
 
 ## 절대 규칙
 1. **그럴듯한 가짜 데이터를 지어내지 않는다.** 모르는 값은 `[기업명]` 같은 대괄호 자리표시로 둔다.
@@ -59,6 +59,7 @@
   번호(01, 02…)는 Process·Curriculum처럼 실제 순서가 있는 곳에만 쓴다.
   카드가 여러 장인 홈 Latest Research만 `wide`(제목 위, 내용 전체 폭)를 쓴다.
   페이지 상단 띠에는 여의도 스카이라인 선 그림(`SkylineOutline.astro`)을 넣는다(컴퓨터 화면만).
+- 홈의 About KFEC에는 활동 이름만 보인다(`namesOnly`). 설명은 About의 What We Do에만 둔다. About 정보표는 학회명·창립·소속만.
 - 홈 히어로 오른쪽은 여의도 야경 SVG(`YeouidoSkyline.astro`). 창문 불빛 움직임은 운영진 요청으로 줄여 둔 상태다.
 
 ## 운영진이 하지 않기로 한 것 (다시 제안하지 않음)

@@ -221,7 +221,7 @@ tfoot td{background:transparent;border-top:2px solid var(--ink)}
 <!-- 보유자산 -->
 <section class="tab" id="tab-hold">
   <div class="row"><h2 style="margin:4px 0">보유자산</h2><span class="sp"></span>
-    <button class="btn o w" id="priceRefresh">시세 자동 갱신</button>
+    <button class="btn o w hide" id="priceRefresh">시세 자동 갱신</button>
     <button class="btn o w" id="bulkPriceBtn">현재가 일괄 입력</button>
     <button class="btn w" id="addAssetBtn">+ 종목 등록</button></div>
   <p class="muted small" id="priceInfo"></p>
@@ -377,8 +377,9 @@ tfoot td{background:transparent;border-top:2px solid var(--ink)}
       <button class="btn o hide" type="button" id="reopenFund">마감 취소</button>
     </div>
   </div>
-  <h2>시세 자동 갱신</h2>
-  <div class="card">
+  <!-- 2026-12: 홈페이지의 시세 파일 자동 생성을 없애서 숨김 (현재가는 보유자산 탭에서 직접 입력) -->
+  <h2 class="hide">시세 자동 갱신</h2>
+  <div class="card hide">
     <p class="muted small" style="margin-top:0">홈페이지가 평일 하루 두 번(16:20, 06:40) 국내·해외 주식, ETF, KRX 금(원/g), 환율, 주요 지수 시세 파일을 만듭니다.
       <b>시세 자동 갱신</b>을 누르면 등록 종목의 <b>코드·티커</b>(또는 시세 코드)와 맞는 가격이 반영됩니다. 채권은 시세를 수동으로 입력하세요.</p>
     <form class="f" id="priceForm">
@@ -399,7 +400,7 @@ tfoot td{background:transparent;border-top:2px solid var(--ink)}
   <div class="card">
     <p class="note" id="sharedNote" style="display:none"><b>공유 모드</b>입니다. 모든 입력은 이 페이지를 쓰는 학회원 모두에게 실시간으로 반영되고, 거래·종목마다 마지막 입력자가 기록됩니다. 그래도 운용회의 뒤에는 JSON 백업을 남겨 두세요. 기존 로컬 버전 백업 파일을 <b>JSON 불러오기</b>로 올리면 그대로 옮겨집니다.</p>
     <p class="note" id="localNote">데이터는 <b>이 브라우저에만</b> 자동 저장됩니다. 다른 컴퓨터나 다른 학회원과 공유하려면 <b>JSON 내보내기</b>로 파일을 받아 공유 드라이브·카페에 올리고, 받은 사람은 <b>JSON 불러오기</b>를 하세요. 운용회의 뒤에는 꼭 백업 파일을 남겨 두세요.</p>
-    <p class="note" id="pubNote" style="display:none">학회가 공개한 <b>실전자산운용 현황</b>입니다. 보기 전용이며, 데이터는 운영진이 갱신합니다. 현재가는 홈페이지 시세 파일로 자동 반영됩니다.</p>
+    <p class="note" id="pubNote" style="display:none">학회가 공개한 <b>실전자산운용 현황</b>입니다. 보기 전용이며, 데이터는 운영진이 갱신합니다.</p>
     <p class="note" id="adminNote" style="display:none"><b>관리자 모드</b>입니다. 입력한 내용은 이 브라우저에만 저장됩니다. 홈페이지 방문자에게 보여 주려면 <b>공개용 파일 내보내기</b>로 받은 파일(예: <code>2026.json</code>)을 GitHub 저장소의 <code>public/portfolio-manager/funds/</code> 폴더에 올리세요. 기간마다 파일이 하나씩 쌓여 방문자가 지난 기간도 볼 수 있습니다.</p>
     <div class="row">
       <button class="btn w admin-only" id="exportPublic" type="button">공개용 파일 내보내기</button>
@@ -1309,7 +1310,9 @@ function sample(){
 const LS_AUTO = 'kfec-pm-autoprice';
 const autoOn = () => { try { return localStorage.getItem(LS_AUTO) !== '0'; } catch(e) { return true; } };
 const quoteKey = a => String(a.quote || a.ticker || '').trim();
+const PRICE_FEED = false; // 홈페이지가 시세 파일을 더 이상 만들지 않습니다
 async function refreshPrices(auto = false){
+  if (!PRICE_FEED) return;
   if (S.fund.closed){ if (!auto) toast('마감된 운용 기간에는 시세를 반영하지 않습니다.'); return; }
   const url = (S.prices && S.prices.url) || DEFAULT_PRICE_URL;
   let data;

@@ -151,4 +151,3 @@ npm run build    # dist/ 폴더에 정적 사이트 생성
 ### 실전자산운용 관리 프로그램 (내부용)
 - `tools/portfolio-manager/` — 운영진이 내려받아 쓰는 프로그램입니다. 홈페이지에는 올라가지 않습니다. 사용법은 [그 폴더의 README](tools/portfolio-manager/README.md)를 보세요.
 - 실제 운용 데이터(백업 JSON)는 이 저장소에 올리지 마세요.
-- 프로그램의 **시세 자동 갱신**용으로, 배포 작업이 평일 16:20, 06:40(한국 시간)에 시세 파일 `prices.json`(종목 코드·가격만)을 만듭니다. 종목 목록은 저장소 변수 `PRICE_SYMBOLS`에 적습니다.

@@ -4,4 +4,3 @@ dist/
 .vercel/
 .DS_Store
 .env
-public/prices.json
