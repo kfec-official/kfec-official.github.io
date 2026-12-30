@@ -47,7 +47,7 @@ const count = (v: string) =>
     {reports.length === 0 ? (
       <p class="py-16 text-center text-muted">등록된 보고서가 없습니다.</p>
     ) : (
-      <ul data-reveal-children class="mt-8 grid gap-3 min-[360px]:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4" id="report-list">
+      <ul data-reveal-children class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="report-list">
         {reports.map((r) => (
           <li data-category={r.data.category}>
             <ReportCard report={r} headingLevel="h2" />
