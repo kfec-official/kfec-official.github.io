@@ -53,9 +53,6 @@
 @utility btn-primary {
   @apply btn bg-navy text-white hover:bg-navy-dark;
 }
-@utility btn-outline {
-  @apply btn border border-navy text-navy hover:bg-navy hover:text-white;
-}
 @utility btn-light {
   @apply btn bg-white text-navy hover:bg-paper;
 }
@@ -70,31 +67,9 @@
   .container-page {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
-  .eyebrow {
-    @apply font-display text-xs font-bold uppercase tracking-[0.2em] text-navy;
-  }
-  .eyebrow-light {
-    @apply font-display text-xs font-bold uppercase tracking-[0.2em] text-on-navy;
-  }
   .num {
     font-variant-numeric: lining-nums tabular-nums;
   }
-
-  /* 리포트 본문 */
-  .prose-report { @apply text-[1.0625rem] leading-8 text-ink; }
-  .prose-report h2 { @apply mt-10 mb-3 border-b border-line pb-2 font-serif text-xl font-bold text-navy; }
-  .prose-report h3 { @apply mt-8 mb-2 font-serif text-lg font-bold; }
-  .prose-report p { @apply my-4; }
-  .prose-report ul { @apply my-4 list-disc pl-6; }
-  .prose-report ol { @apply my-4 list-decimal pl-6; }
-  .prose-report li { @apply my-1.5; }
-  .prose-report a { @apply link; }
-  .prose-report strong { @apply font-bold; }
-  .prose-report blockquote { @apply my-6 border-l-4 border-navy bg-white px-5 py-3 text-muted; }
-  .prose-report table { @apply my-6 w-full border-collapse text-sm; }
-  .prose-report th { @apply border-b-2 border-navy px-3 py-2 text-left font-bold; }
-  .prose-report td { @apply border-b border-line px-3 py-2; }
-  .prose-report img { @apply my-6 h-auto max-w-full; }
 }
 
 /* 히어로 일러스트를 화면 오른쪽 끝까지 이어지게 */

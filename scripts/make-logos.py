@@ -23,17 +23,7 @@ for y in rows[1:]:
 mark = full.crop((0, 0, full.width, end + 1))
 mark = mark.crop(mark.getbbox())
 
-def save(img, name, height=None):
-    if height:
-        img = img.resize((round(img.width * height / img.height), height), Image.LANCZOS)
-    img.save(f"public/images/{name}", optimize=True)
-
-save(recolor(full, NAVY), "kfec-logo.png", 400)
-save(recolor(full, (255, 255, 255)), "kfec-logo-white.png", 400)
-save(recolor(mark, NAVY), "kfec-mark.png", 120)
-save(recolor(mark, (255, 255, 255)), "kfec-mark-white.png", 120)
-
-# 화면용 작은 크기 (홈페이지는 이 파일들을 씁니다. 빠르게 열리도록)
+# 홈페이지에 쓰는 로고 (빠르게 열리도록 표시 크기에 맞춘 작은 파일)
 def save_w(img, name, width):
     img.resize((width, round(img.height * width / img.width)), Image.LANCZOS).save(f"public/images/{name}", optimize=True)
 

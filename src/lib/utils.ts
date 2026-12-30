@@ -9,33 +9,12 @@ export function url(path = '/'): string {
   return base + (path.startsWith('/') ? path : `/${path}`);
 }
 
-/** "[...]" 형태의 자리표시인지 확인합니다. */
-export function isPlaceholder(value: unknown): boolean {
-  return typeof value === 'string' && /^\s*\[.*\]\s*$/.test(value);
-}
-
-/** 날짜를 2026.11.20 형식으로 표시합니다. 자리표시 문자열은 그대로 표시합니다. */
-export function formatDate(value: Date | string): string {
-  const d = toDate(value);
-  if (!d) return String(value);
-  const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
-  const dd = String(d.getUTCDate()).padStart(2, '0');
-  return `${d.getUTCFullYear()}.${mm}.${dd}`;
-}
-
-/** 기계가 읽는 날짜(YYYY-MM-DD). 자리표시면 undefined. */
-export function isoDate(value: Date | string): string | undefined {
-  const d = toDate(value);
-  return d ? d.toISOString().slice(0, 10) : undefined;
-}
-
 function toDate(value: Date | string): Date | undefined {
   if (value instanceof Date) return value;
   if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return new Date(`${value}T00:00:00Z`);
   return undefined;
 }
 
-/** 공개 리포트를 최신순(자리표시 날짜는 맨 뒤)으로 가져옵니다. */
 /** 분류 표시 순서: 기업분석 → 산업분석 → 경제분석 */
 const CATEGORY_ORDER = ['기업분석', '산업분석', '경제분석'];
 
