@@ -1,5 +1,6 @@
 ---
 import { url } from '../lib/utils';
+import SkylineOutline from './SkylineOutline.astro';
 
 interface Props {
   /** 영문 페이지 제목 */
@@ -10,18 +11,21 @@ interface Props {
 const { title, lead } = Astro.props;
 ---
 
-<section class="bg-navy text-white on-dark">
-  <div class="container-page py-12 sm:py-16">
-    <nav aria-label="현재 위치" class="font-display text-xs tracking-[0.12em] text-on-navy uppercase" lang="en">
-      <ol class="flex items-center gap-2">
-        <li><a href={url('/')} class="hover:text-white hover:underline underline-offset-4">Home</a></li>
-        <li aria-hidden="true">/</li>
-        <li><span aria-current="page">{title}</span></li>
-      </ol>
-    </nav>
-    <h1 lang="en" class="mt-6 font-display text-[2.5rem] font-bold leading-none sm:text-[3.5rem]">{title}</h1>
-    <div class="mt-6 h-0.5 w-12 bg-white"></div>
-    {lead && <p class="mt-5 text-base text-on-navy sm:text-lg">{lead}</p>}
-    <slot />
+<section class="relative overflow-hidden bg-navy text-white on-dark">
+  <div class="container-page relative pt-10 pb-12 sm:pt-12 sm:pb-16 lg:pb-20">
+    <!-- 휴대폰에서는 제목이 좁아지지 않도록 숨김 -->
+    <div class="pointer-events-none absolute right-8 bottom-0 hidden h-[78%] w-[24rem] lg:block xl:w-[30rem]"><SkylineOutline /></div>
+    <div class="relative">
+      <nav aria-label="현재 위치" class="font-display text-xs tracking-[0.12em] text-on-navy uppercase" lang="en">
+        <ol class="flex items-center gap-2">
+          <li><a href={url('/')} class="hover:text-white hover:underline underline-offset-4">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><span aria-current="page">{title}</span></li>
+        </ol>
+      </nav>
+      <h1 lang="en" class="mt-8 font-display text-[2.75rem] font-bold leading-none sm:mt-12 sm:text-[4rem] lg:text-[4.75rem]">{title}</h1>
+      {lead && <p class="mt-5 text-base text-on-navy sm:mt-6 sm:text-lg">{lead}</p>}
+      <slot />
+    </div>
   </div>
 </section>
