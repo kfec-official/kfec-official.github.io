@@ -12,7 +12,7 @@ const { namesOnly = false } = Astro.props;
 ---
 
 {namesOnly ? (
-  <ul data-reveal-children class="grid grid-cols-2 gap-x-6 border-t-2 border-navy sm:grid-cols-3 xl:grid-cols-5 xl:gap-x-4">
+  <ul data-reveal-children class="grid grid-cols-2 gap-x-6 border-t-2 border-navy sm:grid-cols-4">
     {activities.map((a) => (
       <li class="border-b border-line py-4 font-serif text-lg font-bold text-ink sm:py-5">{a.title}</li>
     ))}
