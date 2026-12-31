@@ -18,5 +18,11 @@
   "overrides": {
     "css-what": "^8.1.0",
     "domutils": ">4.0.2"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/noto-sans-kr": "^0.4.4",
+    "@expo-google-fonts/noto-serif-kr": "^0.4.4",
+    "@expo-google-fonts/playfair-display": "^0.4.2",
+    "subset-font": "^2.10.0"
   }
 }

@@ -81,12 +81,15 @@ const orgJsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
+    {/* 글꼴: 아래 구글 주소는 예비용입니다. 빌드할 때 scripts/subset-fonts.mjs 가 이 구간을
+        사이트에 쓰인 글자만 담은 자체 글꼴로 바꿉니다. (구간 표시 주석을 지우지 마세요) */}
+    <!--fonts:start-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- 글꼴은 화면 표시를 막지 않도록 비동기로 불러옵니다 -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&family=Playfair+Display:wght@700;900&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&family=Playfair+Display:wght@700;900&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&family=Playfair+Display:wght@700;900&display=swap" /></noscript>
+    <!--fonts:end-->
   </head>
   <body class="flex min-h-screen flex-col">
     <button

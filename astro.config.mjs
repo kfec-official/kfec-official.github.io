@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import subsetFonts from './scripts/subset-fonts.mjs';
 
 // 배포 주소 설정
 // - GitHub Pages: 워크플로(.github/workflows/deploy.yml)가 SITE_URL·BASE_PATH를 자동으로 넣어 줍니다.
@@ -19,7 +20,7 @@ export default defineConfig({
   // 이전(Astro 5)과 같은 방식으로 고정합니다.
   compressHTML: true,
   // 예전 주소 안내 페이지(/kfec-website/...)는 사이트맵에서 뺍니다
-  integrations: [sitemap({ filter: (page) => !page.includes('/kfec-website/') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/kfec-website/') }), subsetFonts()],
   vite: {
     plugins: [tailwindcss()],
   },

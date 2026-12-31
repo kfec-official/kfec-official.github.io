@@ -25,11 +25,11 @@ mark = mark.crop(mark.getbbox())
 
 # 홈페이지에 쓰는 로고 (빠르게 열리도록 표시 크기에 맞춘 작은 파일)
 def save_w(img, name, width):
-    img.resize((width, round(img.height * width / img.width)), Image.LANCZOS).save(f"public/images/{name}", optimize=True)
+    img.resize((width, round(img.height * width / img.width)), Image.LANCZOS).save(f"public/images/{name}", lossless=True, quality=100, method=6)
 
-save_w(recolor(full, (255, 255, 255)), "kfec-logo-white-720.png", 720)
-save_w(recolor(mark, NAVY), "kfec-mark-240.png", 240)
-save_w(recolor(mark, (255, 255, 255)), "kfec-mark-white-240.png", 240)
+save_w(recolor(full, (255, 255, 255)), "kfec-logo-white-720.webp", 720)
+save_w(recolor(mark, NAVY), "kfec-mark-240.webp", 240)
+save_w(recolor(mark, (255, 255, 255)), "kfec-mark-white-240.webp", 240)
 
 # Open Graph 이미지 1200x630 (남색 배경 + 흰색 로고)
 og = Image.new("RGB", (1200, 630), NAVY)

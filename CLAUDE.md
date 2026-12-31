@@ -33,7 +33,9 @@
 
 ## 디자인 규칙
 - 색: navy `#06377B`, ink `#0F1B2D`, paper `#F6F5F1`, muted `#4B5563`, line `#DCDFE6` (`src/styles/global.css`)
-- 글꼴: Playfair Display(영문 제목), Noto Serif KR, Noto Sans KR
+- 글꼴: Playfair Display(영문 제목), Noto Serif KR, Noto Sans KR.
+  빌드할 때 `scripts/subset-fonts.mjs` 가 사이트에 쓰인 글자만 담은 글꼴을 만들어 넣는다(484KB → 262KB). 실패하면 구글 글꼴로 자동 대체된다.
+  새 굵기를 쓰려면 그 파일의 `FONTS` 와 `BaseLayout.astro` 의 예비 주소에 함께 추가한다. 배포 로그의 `[kfec-subset-fonts]` 줄로 확인한다.
 - 연구소 같은 차분한 분위기. **그라데이션·이모지·과한 애니메이션 금지.**
   움직임은 은은하게, `prefers-reduced-motion` 이면 모두 멈춘다.
 - **제목·섹션 이름은 영어, 내용·라벨·버튼은 한국어.** 한국어 설명은 컴퓨터 화면에서 한 줄이 되게 짧게 쓴다.
