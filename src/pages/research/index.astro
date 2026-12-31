@@ -10,7 +10,7 @@ const filters = [
   { label: '전체', value: 'all' },
   { label: '기업분석', value: '기업분석' },
   { label: '산업분석', value: '산업분석' },
-  { label: '경제분석', value: '경제분석' },
+  { label: '매크로분석', value: '매크로분석' },
 ];
 // 리서치 페이지 맨 아래 안내 문구 (src/data/site.json 의 researchDisclaimer)
 const disclaimer: string[] = site.researchDisclaimer ?? [];
@@ -22,19 +22,19 @@ const count = (v: string) =>
 
 <BaseLayout
   title="Research"
-  description="KFEC 학회원이 직접 작성한 기업분석 · 산업분석 · 경제분석 보고서 목록입니다."
+  description="KFEC 학회원이 직접 작성한 기업분석 · 산업분석 · 매크로분석 보고서 목록입니다."
 >
-  <PageHeader title="Research" lead="학회원이 직접 작성한 기업분석 · 산업분석 · 경제분석 보고서입니다." />
+  <PageHeader title="Research" lead="학회원이 직접 작성한 기업분석 · 산업분석 · 매크로분석 보고서입니다." />
 
   <section class="container-page py-12 sm:py-16" aria-label="보고서 목록">
     <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line">
-      <div role="group" aria-label="분류 필터" class="-mb-px flex gap-6" id="report-filters">
+      <div role="group" aria-label="분류 필터" class="-mb-px flex gap-x-3.5 min-[390px]:gap-x-6" id="report-filters">
         {filters.map((f, i) => (
           <button
             type="button"
             data-filter={f.value}
             aria-pressed={i === 0 ? 'true' : 'false'}
-            class="border-b-2 border-transparent pb-3 text-[0.9375rem] font-bold text-muted transition-colors hover:text-ink aria-pressed:border-navy aria-pressed:text-navy"
+            class="border-b-2 border-transparent pb-3 text-[0.8125rem] whitespace-nowrap font-bold text-muted min-[360px]:text-[0.9375rem] transition-colors hover:text-ink aria-pressed:border-navy aria-pressed:text-navy"
           >
             {f.label} <span class="num font-normal">{count(f.value)}</span>
           </button>

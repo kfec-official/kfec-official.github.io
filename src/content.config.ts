@@ -10,7 +10,8 @@ const reports = defineCollection({
   schema: z.object({
     // 기업명·산업명·주제. 예) "한텍", "화장품 산업", "통화신용정책 선제분석"
     title: z.string(),
-    category: z.enum(['기업분석', '산업분석', '경제분석']),
+    // 예전 이름 '경제분석'으로 적어도 '매크로분석'으로 처리합니다
+    category: z.preprocess((v) => (v === '경제분석' ? '매크로분석' : v), z.enum(['기업분석', '산업분석', '매크로분석'])),
     // 기준일 — 기업분석은 주가 기준일 (화면에는 나오지 않고, 최신순 정렬에만 쓰입니다)
     date: z.union([z.date(), z.string()]),
     // (선택) PDF 이름이 .md 파일과 다를 때만 적습니다

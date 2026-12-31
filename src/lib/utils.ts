@@ -15,8 +15,8 @@ function toDate(value: Date | string): Date | undefined {
   return undefined;
 }
 
-/** 분류 표시 순서: 기업분석 → 산업분석 → 경제분석 */
-const CATEGORY_ORDER = ['기업분석', '산업분석', '경제분석'];
+/** 분류 표시 순서: 기업분석 → 산업분석 → 매크로분석 */
+const CATEGORY_ORDER = ['기업분석', '산업분석', '매크로분석'];
 
 /** 공개 리포트를 분류 순서대로, 같은 분류 안에서는 최신순으로 가져옵니다. */
 export async function getReports(): Promise<CollectionEntry<'reports'>[]> {
