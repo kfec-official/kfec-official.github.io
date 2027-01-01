@@ -258,7 +258,7 @@ draft: true
 | `affiliationShort` | 휴대폰 맨 위 띠에 보이는 짧은 소속 이름 (예: `"경성대학교 경제금융학부"`) |
 | `affiliationUrl` | 소속 학과(경제금융학부) 홈페이지 주소 — 소속 이름을 누르면 열림. `""` 로 비우면 링크 없이 글자만 표시 |
 | `cafeUrl` | 네이버 카페 주소 |
-| `cafeRecruitUrl` | 가입 안내 Process 칸의 "네이버 카페" 링크 (모집 공지 게시판 주소) |
+| `cafeRecruitUrl` | 가입 안내 How to Apply 칸의 "네이버 카페" 링크 (모집 공지 게시판 주소) |
 | `googleSiteVerification` | 구글 서치 콘솔 인증 코드 (content="..." 안의 값만) |
 | `naverSiteVerification` | 네이버 서치어드바이저 인증 코드 (content="..." 안의 값만) |
 | `instagram` | 인스타그램 아이디 (예: `"@ksu_kfec"`) |

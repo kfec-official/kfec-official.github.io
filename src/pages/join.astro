@@ -13,11 +13,15 @@ const requirements = [
   { label: '교외 대회', count: 1 },
   { label: '강연 참여', count: 1 },
 ];
-const process = [
-  { title: '서류 지원', desc: '온라인 지원서 작성 및 제출' },
-  { title: '서류 심사', desc: '제출한 지원서 검토' },
-  { title: '합격자 발표', desc: '개별 문자로 안내' },
+// 모집 공지가 올라가는 곳
+const channels = [
+  { name: '네이버 카페', detail: '모집 공지 게시판', href: site.cafeRecruitUrl, mobileHref: site.cafeRecruitMobileUrl },
+  { name: '인스타그램', detail: site.instagram, href: site.instagramUrl },
+  { name: '에브리타임', detail: '경성대학교' },
 ];
+
+// 선발 방식 안내 (빈 문자열이면 표시하지 않음)
+const SELECTION = '';
 
 const info = [
   { label: '가입 자격', value: '경성대학교 학생 누구나' },
@@ -67,29 +71,28 @@ const info = [
     </dl>
   </Section>
 
-  <Section white title="Process" desc="지원서 접수부터 합격자 발표까지 3단계로 진행됩니다." id="process-title">
-    <ol data-reveal-children class="grid gap-px border border-line bg-line md:grid-cols-3">
-      {process.map((p, i) => (
-        <li class="relative bg-white p-6 sm:p-7">
-          <p class="font-display text-xs font-bold tracking-[0.15em] text-navy" lang="en">STEP</p>
-          <p class="num mt-1 font-display text-3xl font-black text-navy" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
-          <h3 class="mt-4 text-lg font-bold">{p.title}</h3>
-          <p class="mt-1 text-sm text-muted">{p.desc}</p>
-          {i < process.length - 1 && (
-            <span aria-hidden="true" class="absolute top-1/2 -right-3.5 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-sm text-navy md:flex">→</span>
-          )}
-        </li>
-      ))}
-    </ol>
-    <p class="mt-5 flex items-start gap-2 text-sm text-muted">
-      <svg class="mt-0.5 shrink-0 text-navy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
-      <span>
-        자세한 모집 일정과 지원 방법은
-        <a href={site.cafeRecruitUrl} data-mobile-href={site.cafeRecruitMobileUrl} target="_blank" rel="noopener noreferrer" class="link font-medium">네이버 카페<span class="sr-only"> (새 창)</span></a>,
-        <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" class="link font-medium">인스타그램<span class="sr-only"> (새 창)</span></a>,
-        <span class="font-medium text-ink">에브리타임</span>에 공지합니다.
-      </span>
-    </p>
+  <Section white title="How to Apply" desc="모집 일정과 지원 방법은 아래 채널에 공지합니다." id="apply-title">
+    <ul data-reveal-children class="border-t-2 border-navy">
+      {channels.map((c) => {
+        const Tag = c.href ? 'a' : 'div';
+        const link = c.href ? { href: c.href, target: '_blank', rel: 'noopener noreferrer', 'data-mobile-href': c.mobileHref } : {};
+        return (
+          <li class="border-b border-line">
+            <Tag {...link} class="group/ch flex items-baseline gap-x-4 py-5 sm:py-6">
+              <span class:list={['w-28 shrink-0 font-serif text-xl font-bold text-ink sm:w-52 sm:text-[1.375rem]', c.href && 'transition-colors group-hover/ch:text-navy']}>{c.name}</span>
+              <span class="text-[0.9375rem] text-muted sm:text-base">{c.detail}</span>
+              {c.href && (
+                <Fragment>
+                  <span class="sr-only"> (새 창)</span>
+                  <svg class="ml-auto shrink-0 self-center text-navy transition-transform motion-safe:group-hover/ch:translate-x-0.5 motion-safe:group-hover/ch:-translate-y-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+                </Fragment>
+              )}
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+    {SELECTION && <p class="mt-5 text-sm text-muted">{SELECTION}</p>}
   </Section>
 
   <Section title="Curriculum" desc="합격 후 수료까지, 3단계로 성장합니다." id="curriculum-title">
