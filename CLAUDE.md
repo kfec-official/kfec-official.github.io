@@ -24,6 +24,7 @@
    인원 수, 성과, 수치, 인용문을 만들어 넣지 않는다.
 2. **PDF의 휴대폰 번호는 지우고 올린다.** `python3 scripts/redact-phones.py 원본.pdf 결과.pdf`
    (그림으로만 된 PDF는 자동으로 안 되니 눈으로 확인한다.) PDF 작성자 메타데이터는 지우지 않기로 했다.
+   그다음 `python3 scripts/shrink-pdf.py 원본.pdf 결과.pdf` 로 화질 손실 없이 용량을 줄인다.
 3. **실전 자산운용 활동은 2026-12에 그만두었다.** 소개·커리큘럼 등 어디에도 다시 넣지 않는다.
 4. 자산운용 관리 프로그램(`tools/portfolio-manager/`)은 운영진 요청으로 2026-12에 저장소에서 없앴다. 다시 넣지 않는다. (필요하면 커밋 `87520da` 에서 꺼낼 수 있다)
 5. 진출 현황에는 이름·부서를 적지 않는다. Members 명단은 수료 기준을 충족한 사람만 적는다.
@@ -34,7 +35,9 @@
 ## 디자인 규칙
 - 색: navy `#06377B`, ink `#0F1B2D`, paper `#F6F5F1`, muted `#4B5563`, line `#DCDFE6` (`src/styles/global.css`)
 - 글꼴: Playfair Display(영문 제목), Noto Serif KR, Noto Sans KR.
-  빌드할 때 `scripts/subset-fonts.mjs` 가 사이트에 쓰인 글자만 담은 글꼴을 만들어 넣는다(484KB → 262KB). 실패하면 구글 글꼴로 자동 대체된다.
+  빌드할 때 `scripts/subset-fonts.mjs` 가 굵기마다 실제로 쓰인 글자만 담은 글꼴을 만들어 넣는다(약 95KB). 실패하면 구글 글꼴로 자동 대체된다.
+  어떤 글자가 어느 굵기인지는 태그의 class로 짐작하고, 빗나간 글자는 `-rest` 글꼴이 필요할 때만 받아져 채운다.
+  글꼴·굵기를 정하는 class를 새로 만들면 그 파일의 `collect()` 에도 추가한다(안 해도 화면은 정상이고 조금 느려질 뿐이다).
   새 굵기를 쓰려면 그 파일의 `FONTS` 와 `BaseLayout.astro` 의 예비 주소에 함께 추가한다. 배포 로그의 `[kfec-subset-fonts]` 줄로 확인한다.
 - 연구소 같은 차분한 분위기. **그라데이션·이모지·과한 애니메이션 금지.**
   움직임은 은은하게, `prefers-reduced-motion` 이면 모두 멈춘다.
